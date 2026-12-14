@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>从「提问」到「交付」— AI 是怎么一步步变能干的（V5）</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+width: 0.8em;
+margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+/* ===== 中文注释浮层（追加，不改原样式） ===== */
+.notebtn{position:absolute;right:28px;bottom:20px;z-index:40;
+  border:1px solid rgba(79,70,229,.35);background:rgba(255,255,255,.92);
+  color:#4F46E5;border-radius:99px;padding:7px 15px;font:600 13px/1.4 "Microsoft YaHei",system-ui,sans-serif;
+  cursor:pointer;box-shadow:0 4px 14px -6px rgba(79,70,229,.4);transition:.18s}
+.notebtn:hover{background:#4F46E5;color:#fff;border-color:#4F46E5}
+.note-ov{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;
+  background:rgba(15,23,42,.55);backdrop-filter:blur(3px);padding:24px}
+.note-ov.on{display:flex}
+.note-card{width:min(860px,94vw);max-height:86vh;overflow:auto;background:#fff;border-radius:18px;
+  padding:26px 30px 30px;box-shadow:0 30px 80px -20px rgba(15,23,42,.45);position:relative;
+  font:14.5px/1.75 "Microsoft YaHei",system-ui,sans-serif;color:#0F172A}
+.note-card h3{margin:0 0 6px;font-size:20px;font-weight:750;letter-spacing:-.01em;color:#1e1b4b}
+.note-card .nlead{background:#EEF2FF;border-left:4px solid #4F46E5;border-radius:8px;padding:10px 14px;
+  font-size:14.5px;color:#312e81;margin:10px 0 14px}
+.note-card p{margin:9px 0}
+.note-card code{font-family:Consolas,monospace;background:#f1f5f9;border-radius:4px;padding:1px 5px;font-size:13px}
+.note-card .nglos{width:100%;border-collapse:collapse;font-size:13.5px;margin:12px 0}
+.note-card .nglos th{background:#f8fafc;text-align:left;font-weight:650;border-bottom:1px solid #e5e7eb;padding:7px 9px}
+.note-card .nglos td{border-bottom:1px solid #eef2f7;padding:7px 9px;vertical-align:top}
+.note-card .nglos td:nth-child(1){width:26%}
+.note-card .nglos b{font-family:Consolas,monospace;font-size:12.6px;color:#4338ca}
+.note-card .nglos .t2{color:#64748b;font-size:12.6px}
+.note-card .nmore{margin-top:14px;background:#FFFBEB;border-left:4px solid #F59E0B;border-radius:8px;
+  padding:10px 14px;font-size:13.8px;color:#78350f}
+.note-card .nclose{position:absolute;top:14px;right:16px;border:0;background:#f1f5f9;border-radius:99px;
+  width:32px;height:32px;font-size:17px;cursor:pointer;color:#475569;line-height:1}
+.note-card .nclose:hover{background:#e2e8f0}
+.note-card .nhint{display:block;margin-top:16px;font-size:12.5px;color:#94a3b8}
+/* 学习框架页 */
+.fw-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px}
+.fw-col{background:rgba(255,255,255,.86);border:1px solid rgba(99,102,241,.18);border-radius:14px;
+  padding:14px 15px;box-shadow:0 8px 24px -16px rgba(79,70,229,.35)}
+.fw-col .fh{display:flex;align-items:center;gap:7px;font-weight:750;font-size:14.5px;color:#312e81;margin-bottom:6px}
+.fw-col .fn{font:700 11px/1 Consolas,monospace;color:#8B5CF6;background:#F5F3FF;border-radius:6px;padding:3px 6px}
+.fw-col .fw{font-size:11.8px;color:#64748b;margin-bottom:8px}
+.fw-col ul{margin:0;padding-left:16px;font-size:12.6px;line-height:1.7;color:#334155}
+.fw-col li{margin:3px 0}
+.fw-col .fok{margin-top:8px;font-size:11.8px;color:#047857;background:#ECFDF5;border-radius:6px;padding:5px 8px}
+.fw-foot{margin-top:14px;background:rgba(255,255,255,.8);border:1px solid rgba(99,102,241,.16);border-radius:12px;
+  padding:11px 16px;font-size:13px;color:#475569}
+.fw-foot b{color:#4338ca}
+.fw-drills{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.fw-drill{background:rgba(255,255,255,.78);border:1px solid rgba(99,102,241,.14);border-radius:12px;padding:11px 13px}
+.fw-drill .dn{font:700 10.5px/1 Consolas,monospace;color:#7C3AED;background:#F5F3FF;border-radius:5px;padding:3px 6px;display:inline-block}
+.fw-drill b{display:block;font-size:12.6px;color:#312e81;margin:6px 0 3px}
+.fw-drill p{margin:0;font-size:11.6px;line-height:1.65;color:#475569}
+@media (max-width:1100px){.fw-drills{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:1100px){.fw-grid{grid-template-columns:repeat(2,1fr)}}
+
+
+/* 术语中文小标 */
+.zh-t{font-size:.58em;font-weight:500;color:#8B93B0;margin-left:5px;letter-spacing:0;vertical-align:2px}
+</style>
+
+
+
+
+<style type="text/css">:root{
+--bg:#F7F9FF;--ink:#0F172A;--ink2:#475569;--ink3:#94A3B8;
+--indigo:#4F46E5;--violet:#8B5CF6;--cyan:#06B6D4;--pink:#EC4899;--mint:#10B981;--amber:#F59E0B;
+--grad:linear-gradient(110deg,#4F46E5 0%,#8B5CF6 50%,#06B6D4 100%);
+--line:rgba(99,102,241,.16);
+--shadow:0 14px 34px -18px rgba(79,70,229,.32),0 2px 8px -3px rgba(15,23,42,.06);
+--mono:"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body::before{content:"";position:fixed;inset:-15%;z-index:0;pointer-events:none;background:
+radial-gradient(38% 34% at 12% 18%,rgba(139,92,246,.20),transparent 70%),
+radial-gradient(34% 30% at 88% 12%,rgba(6,182,212,.18),transparent 70%),
+radial-gradient(40% 38% at 84% 88%,rgba(236,72,153,.11),transparent 70%),
+radial-gradient(36% 34% at 16% 92%,rgba(16,185,129,.11),transparent 70%);
+animation:drift 28s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(2%,-2%,0) scale(1.05)}}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;margin:-450px 0 0 -800px;transform:scale(var(--s,1));z-index:2}
+
+.slide{position:absolute;inset:0;padding:84px 70px 62px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .55s ease,visibility .55s}
+.slide.active{opacity:1;visibility:visible}
+.body{flex:1;min-height:0}
+.slide.active .rise{animation:rise .75s cubic-bezier(.2,.75,.25,1) both;animation-delay:calc(var(--i,0) * 110ms + 80ms)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+[data-f]{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.75,.25,1)}
+[data-f].on{opacity:1;transform:none}
+
+.gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.mono{font-family:var(--mono)}
+.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card{position:relative;background:rgba(255,255,255,.86);border:1px solid rgba(255,255,255,.95);border-radius:20px;box-shadow:var(--shadow),inset 0 0 0 1px var(--line);padding:16px 20px}
+.ib{width:42px;height:42px;flex:none;border-radius:13px;display:grid;place-items:center;color:#fff;background:var(--grad);box-shadow:0 8px 18px -8px rgba(79,70,229,.65)}
+.ib.soft{background:#EEF2FF;color:var(--indigo);box-shadow:inset 0 0 0 1px rgba(99,102,241,.22)}
+.ib.warn{background:linear-gradient(135deg,#F59E0B,#EC4899);box-shadow:0 8px 18px -8px rgba(236,72,153,.6)}
+.ib.r{background:linear-gradient(135deg,#4F46E5,#6366F1)}
+.ib.a{background:linear-gradient(135deg,#8B5CF6,#A855F7)}
+.ib.g{background:linear-gradient(135deg,#06B6D4,#0EA5E9);box-shadow:0 8px 18px -8px rgba(6,182,212,.7)}
+.lbl{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--violet);margin-bottom:10px}
+.lbl::before{content:"";width:18px;height:3px;border-radius:2px;background:var(--grad)}
+.head{margin-bottom:16px}
+.why{display:inline-flex;align-items:center;gap:12px;padding:5px 18px 5px 5px;border-radius:999px;background:rgba(255,255,255,.92);box-shadow:var(--shadow),inset 0 0 0 1px var(--line);font-size:17px;color:var(--ink2)}
+.why b{font-size:12px;letter-spacing:.14em;font-weight:800;text-transform:uppercase;color:#fff;background:var(--grad);padding:6px 12px;border-radius:999px}
+.why .arr{color:var(--violet);font-weight:800}
+.title{font-size:50px;line-height:1.06;font-weight:800;letter-spacing:-.025em;margin-top:12px}
+.sub{font-size:21px;color:var(--ink2);margin-top:6px}
+.eli{background:linear-gradient(135deg,#FFFBEB 0%,#FFF1F2 100%);border:1px solid #FDE68A;border-radius:18px;padding:12px 18px 14px;box-shadow:0 12px 28px -20px rgba(245,158,11,.6)}
+.eli .tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#B45309;white-space:nowrap}
+.eli .tag .ic{width:16px;height:16px;color:#F59E0B}
+.eli p{font-size:18px;line-height:1.42;color:#3F3F46;margin-top:4px}
+.eli em{font-style:normal;font-weight:600;color:#9D174D}
+.kid{font-size:15px;line-height:1.38;color:var(--ink2)}
+.t-h{display:flex;align-items:center;gap:10px}
+.t-h b{font-size:20px}
+.pill{font-size:12.5px;font-weight:700;letter-spacing:.05em;color:var(--indigo);background:#EEF2FF;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.muted{font-size:14px;color:var(--ink3);font-style:italic}
+.num{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;background:var(--grad)}
+@keyframes travel{from{left:0}to{left:100%}}
+.dotline{position:relative;height:3px;border-radius:3px;background:linear-gradient(90deg,#A5B4FC,#67E8F9)}
+.dotline::before{content:"";position:absolute;right:-1px;top:50%;width:9px;height:9px;border-top:3px solid #67E8F9;border-right:3px solid #67E8F9;transform:translateY(-50%) rotate(45deg)}
+.dotline::after{content:"";position:absolute;top:50%;left:0;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(139,92,246,.45),0 0 14px 4px rgba(6,182,212,.6);animation:travel 1.8s linear infinite;animation-delay:var(--dd,0s)}
+
+.dg{display:block;overflow:visible}
+.dg text{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;font-size:15px;fill:var(--ink)}
+.dg .c{text-anchor:middle}
+.dg .b{font-weight:700}
+.dg .w{fill:#fff}
+.dg .s{font-size:13px;fill:var(--ink2)}
+.dg .m{font-family:var(--mono)}
+.dg .cap{font-size:11px;font-weight:800;letter-spacing:.14em;fill:var(--violet)}
+.dg .tg{font-size:10.5px;font-weight:800;letter-spacing:.1em;fill:#fff;text-anchor:middle}
+.dg .tg2{font-size:11px;font-weight:700;fill:#7C3AED;text-anchor:middle}
+.dg .yes{font-size:13px;font-weight:800;fill:#059669;text-anchor:middle}
+.dg .no{font-size:13px;font-weight:800;fill:#E11D48}
+.dg .nd{fill:#fff;stroke:#C7D2FE;stroke-width:1.5}
+.dg .nd2{fill:#EEF2FF;stroke:#A5B4FC;stroke-width:1.5}
+.dg .ndg{fill:url(#dg-grad)}
+.dg .n-ok{fill:#ECFDF5;stroke:#34D399;stroke-width:1.5}
+.dg .n-bad{fill:#FFF1F2;stroke:#FDA4AF;stroke-width:1.5}
+.dg .n-q{fill:#FFFBEB;stroke:#FBBF24;stroke-width:1.5}
+.dg .sh{filter:url(#dg-sh)}
+.dg .ed{fill:none;stroke:#8B5CF6;stroke-width:2.2;marker-end:url(#arw)}
+.dg .ed.g{stroke:#10B981;marker-end:url(#arw-g)}
+.dg .ed.r{stroke:#F43F5E;marker-end:url(#arw-r)}
+.dg .ed.both{marker-start:url(#arw)}
+.dg .ed.fl{stroke-dasharray:6 5;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-22}}
+.dg .ico{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.jb{position:absolute;left:70px;right:70px;top:24px;height:36px;display:flex;align-items:center;gap:14px;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}
+.jb-track{position:relative;flex:1;height:4px;border-radius:4px;background:rgba(99,102,241,.14);margin:0 52px}
+.jb-fill{position:absolute;left:0;top:0;bottom:0;width:var(--to);border-radius:4px;background:var(--grad)}
+.slide.active .jb-fill{animation:jfill 1.1s cubic-bezier(.2,.75,.25,1) both}
+@keyframes jfill{from{width:var(--from)}to{width:var(--to)}}
+.jb-node{position:absolute;top:50%;transform:translate(-50%,-50%);padding:5px 14px;border-radius:999px;background:#fff;color:var(--ink3);box-shadow:inset 0 0 0 1px var(--line);font-size:12.5px;letter-spacing:.06em;white-space:nowrap}
+.jb-node.done{color:var(--indigo);box-shadow:inset 0 0 0 1.5px rgba(79,70,229,.45)}
+.jb-node.cur{background:var(--grad);color:#fff;box-shadow:0 0 0 6px rgba(139,92,246,.16),0 8px 20px -6px rgba(79,70,229,.6)}
+.jb.all .jb-end:last-child{color:var(--mint)}
+.jb a{text-decoration:none;cursor:pointer;transition:color .2s,box-shadow .2s}
+.jb-end{color:inherit}
+.jb-end:hover{color:var(--indigo)}
+.jb-node:not(.cur):hover{color:var(--indigo);box-shadow:inset 0 0 0 1.5px var(--indigo)}
+.foot{position:absolute;left:70px;right:70px;bottom:14px;height:40px;display:flex;align-items:center;gap:14px;font-size:13px;color:var(--ink3);z-index:3}
+.brand{display:inline-flex;align-items:center;gap:8px;letter-spacing:.04em}
+.brand i{width:8px;height:8px;border-radius:50%;background:var(--grad)}
+.grow{flex:1}
+.count{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink2);min-width:40px;text-align:right}
+.next{display:inline-flex;align-items:center;gap:12px;font-size:15px;color:var(--ink2);background:#fff;padding:5px 5px 5px 16px;border-radius:999px;box-shadow:var(--shadow),inset 0 0 0 1px var(--line)}
+.next b{background:var(--grad);color:#fff;font-size:14px;padding:5px 14px;border-radius:999px;white-space:nowrap}
+
+.s1{justify-content:center;align-items:center;text-align:center;padding-top:40px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--indigo);padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.9);box-shadow:var(--shadow),inset 0 0 0 1px var(--line)}
+.pulse-dot{width:9px;height:9px;border-radius:50%;background:var(--cyan);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(6,182,212,.6)}70%,100%{box-shadow:0 0 0 10px rgba(6,182,212,0)}}
+.hero-title{font-size:96px;line-height:1.04;font-weight:800;letter-spacing:-.035em;margin-top:26px}
+.hero-sub{font-size:28px;color:var(--ink2);margin-top:12px}
+.prompt-chip{display:inline-flex;align-items:center;gap:14px;margin-top:30px;padding:11px 24px 11px 11px;border-radius:18px;background:#fff;box-shadow:0 18px 40px -18px rgba(79,70,229,.5),inset 0 0 0 1px var(--line);font-size:22px}
+.pc-tag{display:inline-flex;align-items:center;gap:6px;background:var(--grad);color:#fff;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:8px 12px;border-radius:12px}
+.pc-tag .ic{width:16px;height:16px}
+.pc-gt{color:var(--violet);font-weight:700}
+.typing{display:inline-block;overflow:hidden;white-space:nowrap;width:0;border-right:3px solid var(--violet);text-align:left;vertical-align:bottom;line-height:1.3}
+.slide.active .typing{animation:type 2.2s steps(var(--n,39)) 1.1s forwards,caret .8s step-end infinite}
+@keyframes type{to{width:calc(var(--n,39) * 1ch + 4px)}}
+@keyframes caret{50%{border-color:transparent}}
+.mini-route{position:relative;width:760px;height:60px;margin-top:58px;display:flex;align-items:center;justify-content:space-between}
+.mini-route .line{position:absolute;left:30px;right:30px;top:50%;height:3px;margin-top:-1.5px;border-radius:3px;background:linear-gradient(90deg,#4F46E5,#8B5CF6,#06B6D4,#10B981)}
+.spark{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(139,92,246,.35),0 0 18px 6px rgba(6,182,212,.55);animation:travel 4.5s cubic-bezier(.45,0,.55,1) infinite}
+.mr-dot{position:relative;z-index:1;width:60px;height:60px;border-radius:19px;display:grid;place-items:center;background:#fff;color:var(--indigo);box-shadow:var(--shadow),inset 0 0 0 1.5px rgba(99,102,241,.35)}
+.mr-dot .ic{width:28px;height:28px}
+.mr-dot small{position:absolute;top:70px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.mr-dot.done small{color:#059669}
+.mr-dot.done{background:linear-gradient(135deg,#10B981,#06B6D4);color:#fff;box-shadow:0 12px 26px -10px rgba(16,185,129,.7)}
+.hook{margin-top:52px;font-size:24px;color:var(--ink2)}
+.hook b{color:var(--ink)}
+.presenter{margin-top:14px;font-size:16px;color:var(--ink3)}
+.presenter b{color:var(--ink2)}
+
+.map{position:absolute;left:70px;top:204px;width:900px;height:626px}
+.ly{position:absolute;border-radius:30px;border:2px solid;padding:13px 20px}
+.ly4{inset:0;border-color:rgba(16,185,129,.45);background:linear-gradient(160deg,rgba(236,253,245,.9),rgba(255,255,255,.7))}
+.ly3{left:34px;top:74px;right:34px;bottom:24px;border-color:rgba(6,182,212,.5);background:linear-gradient(160deg,rgba(236,254,255,.95),rgba(255,255,255,.75))}
+.ly2{left:68px;top:148px;right:68px;bottom:48px;border-color:rgba(139,92,246,.5);background:linear-gradient(160deg,rgba(245,243,255,.97),rgba(255,255,255,.82))}
+.ly1{left:102px;top:222px;right:102px;bottom:72px;border-color:rgba(79,70,229,.6);background:#fff;box-shadow:var(--shadow)}
+.ly-h{display:flex;align-items:center;gap:12px;height:44px}
+.ly-ic{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;color:#fff}
+.ly-ic .ic{width:21px;height:21px}
+.ly1 .ly-ic{background:linear-gradient(135deg,#4F46E5,#6366F1)}
+.ly2 .ly-ic{background:linear-gradient(135deg,#8B5CF6,#A855F7)}
+.ly3 .ly-ic{background:linear-gradient(135deg,#06B6D4,#0EA5E9)}
+.ly4 .ly-ic{background:linear-gradient(135deg,#10B981,#14B8A6)}
+.ly-n{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--ink3)}
+.ly-h b{font-size:23px;letter-spacing:-.01em}
+.ly-h span:last-child{font-size:17px;color:var(--ink2)}
+.core{position:absolute;left:0;right:0;top:60px;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.core-brain{width:96px;height:96px;border-radius:30px;display:grid;place-items:center;background:var(--grad);color:#fff;box-shadow:0 0 0 10px rgba(139,92,246,.12),0 18px 34px -12px rgba(79,70,229,.6);animation:glow 2.6s ease-in-out infinite}
+.core-brain .ic{width:48px;height:48px}
+@keyframes glow{50%{box-shadow:0 0 0 20px rgba(139,92,246,.05),0 18px 34px -12px rgba(79,70,229,.6)}}
+.core-cap{font-size:18px;font-weight:600;color:var(--ink2)}
+.map-links{position:absolute;left:0;top:0;pointer-events:none}
+.map-links path{fill:none;stroke-width:2;stroke-dasharray:5 5}
+.lad{position:absolute;left:1010px;width:520px;height:50px;display:flex;align-items:center;gap:12px;padding:0 18px;border-radius:16px;background:#fff;box-shadow:var(--shadow),inset 0 0 0 1px var(--line);font-size:19px;font-weight:700}
+.lad i{width:12px;height:12px;flex:none;border-radius:50%}
+.lad small{margin-left:auto;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.l1 i{background:#4F46E5}.l2 i{background:#8B5CF6}.l3 i{background:#06B6D4}.l4 i{background:#10B981}
+.l4{color:#047857;box-shadow:var(--shadow),inset 0 0 0 1.5px rgba(16,185,129,.5)}
+.l4 small{color:#10B981}
+
+.s3 .body{display:flex;flex-direction:column;gap:14px}
+.nw{display:grid;grid-template-columns:auto 470px;justify-content:space-evenly;gap:30px;align-items:center;padding:14px 22px}
+.nw-q{font-size:22px;margin-bottom:6px}
+.blank{display:inline-block;width:86px;border-bottom:3px dashed var(--violet);vertical-align:-2px}
+.bar{display:grid;grid-template-columns:66px 300px 46px;align-items:center;gap:12px;margin:6px 0}
+.bar span{font-family:var(--mono);font-size:18px}
+.bar::before{content:"";grid-column:2;grid-row:1;height:15px;border-radius:8px;background:#EEF2FF}
+.bar i{grid-column:2;grid-row:1;display:block;height:15px;border-radius:8px;width:var(--w);background:linear-gradient(90deg,#C7D2FE,#A5F3FC)}
+.bar.top i{background:var(--grad);box-shadow:0 6px 14px -6px rgba(79,70,229,.7)}
+.bar.top span{font-weight:700;color:var(--indigo)}
+.slide.active .bar i{animation:grow 1.3s cubic-bezier(.2,.75,.25,1) .7s both}
+@keyframes grow{from{width:0}}
+.bar em{font-style:normal;font-weight:700;color:var(--ink2);font-size:15px;text-align:right}
+.train{padding:14px 22px 18px}
+.train-row{display:grid;grid-template-columns:200px 1fr 200px 1fr 200px;align-items:start}
+.art{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.disc{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:#fff;color:var(--indigo);box-shadow:var(--shadow),inset 0 0 0 1.5px rgba(99,102,241,.3)}
+.disc .ic{width:30px;height:30px}
+.disc.hi{background:var(--grad);color:#fff}
+.art b{font-size:19px;margin-top:2px}
+.art small{font-size:14.5px;color:var(--ink2);line-height:1.3}
+.proc{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 18px;text-align:center}
+.pname{height:28px;line-height:28px;font-size:20px;font-weight:800;color:var(--violet)}
+.proc .dotline{align-self:stretch;margin-bottom:4px}
+.proc .tagline{font-size:14.5px;color:var(--ink2)}
+.lim-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.lim{display:flex;gap:14px;align-items:flex-start;padding:14px 16px}
+.lim b{font-size:18px}
+.lim .kid{margin-top:4px}
+
+.s4 .body{display:flex;flex-direction:column;gap:14px}
+.same{padding:10px 20px 12px}
+.same-h{display:flex;align-items:center;gap:16px}
+.same-h b{font-size:19px;color:var(--ink)}
+.same .dg{margin-top:6px}
+.same .dg text{font-size:16px}
+.tech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tcard{display:flex;flex-direction:column;gap:8px;padding:12px 18px}
+.code{flex:1;font-family:var(--mono);font-size:14.5px;line-height:1.45;white-space:pre-line;color:#1E293B;background:#F8FAFC;border:1px solid #E2E8F0;border-left:3px solid var(--violet);border-radius:10px;padding:8px 12px}
+.code i{font-style:normal;color:var(--violet);font-weight:700}
+.code mark{background:linear-gradient(135deg,#FDE68A,#FBCFE8);border-radius:4px;padding:0 6px;color:#92400E;font-weight:700}
+.s4 .row3{flex:1;min-height:0;display:grid;grid-template-columns:820px 1fr;gap:20px}
+.anat{display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:12px 20px}
+.anat .t-h .ic{color:var(--violet)}
+.anat .t-h .pill{margin-left:auto}
+.anat .dg .s{font-size:14px}
+.anat .dg{margin:auto 0}
+.build{display:flex;flex-direction:column;gap:12px;padding:14px 20px}
+.build-row{flex:1;display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr}
+.bstep{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;padding:12px 14px;border-radius:14px;background:linear-gradient(160deg,#FFFFFF,#F5F3FF);box-shadow:inset 0 0 0 1px var(--line)}
+.bstep > b{display:flex;align-items:center;gap:8px;font-size:19px;color:var(--indigo)}
+.barr{display:grid;place-items:center;color:var(--violet)}
+.barr .ic{width:20px;height:20px}
+
+.s5 .body{display:flex;flex-direction:column;gap:14px}
+.s5 .row1{display:grid;grid-template-columns:400px 1fr;gap:20px}
+.s5 .eli{display:flex;flex-direction:column;justify-content:center}
+.s5 .eli p{font-size:17.5px}
+.pipe{padding:10px 18px 14px}
+.pgrid{display:grid;grid-template-columns:118px 1fr 118px 1fr 118px 1fr 118px 1fr 118px 1fr 118px;row-gap:12px}
+.pgrid > .pn,.pgrid > .dotline{grid-row:2}
+.brk{grid-row:1;position:relative;height:20px;margin:10px 8px 0;border-top:3px solid currentColor;border-radius:2px;text-align:center}
+.brk::before,.brk::after{content:"";position:absolute;top:-3px;width:3px;height:11px;border-radius:2px;background:currentColor}
+.brk::before{left:0}.brk::after{right:0}
+.brk span{position:relative;top:-14px;padding:0 10px;background:#fff;font-size:16px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.brk.R{grid-column:3 / 6;color:#4F46E5}
+.brk.A{grid-column:7 / 8;color:#8B5CF6;margin-left:-8px;margin-right:-8px}
+.brk.G{grid-column:9 / 12;color:#0891B2}
+.pn{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:14.5px;font-weight:600;line-height:1.22}
+.pn small{font-size:12.5px;font-weight:500;color:var(--ink2);line-height:1.25}
+.pgrid > .dotline{align-self:start;margin-top:20px}
+.s5 .row2{flex:1;min-height:0;display:grid;grid-template-columns:1fr 520px;gap:20px}
+.whyrag{display:flex;flex-direction:column;padding:14px 20px}
+.why-list{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+.why-list > div{display:flex;gap:14px;align-items:center}
+.why-list .ib{width:40px;height:40px;border-radius:12px}
+.why-list .ib .ic{width:20px;height:20px}
+.why-list b{display:block;font-size:18px}
+.tree{display:flex;flex-direction:column;padding:14px 20px}
+.tree .dg{margin:auto 0}
+.aug-code{flex:1;margin:8px 0 0;font-family:var(--mono);font-size:13.5px;line-height:1.36;white-space:pre;overflow:hidden;color:#1E293B;background:#F8FAFC;border:1px solid #E2E8F0;border-left:3px solid var(--violet);border-radius:10px;padding:10px 14px}
+.aug-code .cm{color:#94A3B8;font-style:italic}
+.aug-code .st{color:#047857}
+.aug-code .kw{color:#7C3AED;font-weight:700}
+.aug-code .fn{color:#2563EB}
+.aug-code .nu{color:#D97706}
+.aug-code .v{color:#0F172A;font-weight:600}
+.aug-code .p-ins,.aug-code .p-ctx,.aug-code .p-q{border-radius:4px;padding:0 3px}
+.aug-code .p-ins{background:#EEF2FF;color:#4338CA}
+.aug-code .p-ctx{background:#FEF3C7;color:#92400E;font-weight:600}
+.aug-code .p-q{background:#CFFAFE;color:#0E7490;font-weight:600}
+
+.s6 .body{display:flex;flex-direction:column;gap:14px}
+.fl-row{flex:1;min-height:0;display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr 26px 1fr 26px 1fr}
+.fl{display:flex;flex-direction:column;gap:10px;padding:14px}
+.fl-h{display:flex;align-items:center;gap:9px}
+.fl-h b{font-size:18px}
+.fl-h .ib{width:34px;height:34px;border-radius:10px}
+.fl-h .ib .ic{width:18px;height:18px}
+.fl .dg{width:100%;height:auto;margin:auto 0}
+.fl .dg text{font-size:13.5px}
+.fl .dg .s{font-size:12px}
+.weak,.best{min-height:46px;display:flex;align-items:center;font-size:13px;font-weight:600;line-height:1.3;border-radius:8px;padding:6px 9px}
+.weak{color:#BE123C;background:#FFF1F2}
+.best{color:#047857;background:#ECFDF5}
+.fl-arr{display:grid;place-items:center;color:var(--violet)}
+.fl-arr .ic{width:18px;height:18px}
+.product{display:flex;align-items:center;gap:14px;padding:10px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(79,70,229,.08),rgba(6,182,212,.09));box-shadow:inset 0 0 0 1px var(--line)}
+.product .ib{width:34px;height:34px;border-radius:10px}
+.product .ib .ic{width:18px;height:18px}
+.product p{font-size:16.5px;color:var(--ink2)}
+.product p b{color:var(--ink)}
+
+.robot{position:absolute;left:600px;top:196px;overflow:visible}
+.bot{animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+@keyframes blink{0%,45%,51%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+.halo{transform-box:fill-box;transform-origin:center;animation:halo 2.2s ease-in-out infinite}
+@keyframes halo{50%{transform:scale(1.6);opacity:.15}}
+.port-glow{animation:portglow 1.8s ease-in-out infinite}
+@keyframes portglow{50%{opacity:.15}}
+.neuron{animation:neuron 2.4s ease-in-out infinite}
+.neuron:nth-of-type(2){animation-delay:.4s}.neuron:nth-of-type(3){animation-delay:.8s}.neuron:nth-of-type(4){animation-delay:1.2s}.neuron:nth-of-type(5){animation-delay:1.6s}
+@keyframes neuron{50%{opacity:.35}}
+.loop-ring{animation:ring 3s linear infinite}
+@keyframes ring{to{stroke-dashoffset:-52}}
+.conns{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.conn path{fill:none;stroke:#8B5CF6;stroke-opacity:.75;stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s ease .15s}
+.conn.on path{stroke-dashoffset:0}
+.conn .a{fill:#8B5CF6}
+.conn .t{fill:#fff;stroke:#8B5CF6;stroke-width:3}
+.call{position:absolute;width:450px;height:88px;padding:10px 16px;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.call-h{display:flex;align-items:center;gap:9px}
+.call-h .ic{color:var(--indigo)}
+.call-h b{font-size:19px}
+.call-h .eq{font-size:19px;font-weight:800}
+.call p{font-size:15.5px;line-height:1.35;color:var(--ink2)}
+.s7 .bottom{position:absolute;left:70px;right:70px;top:624px;height:214px;display:grid;grid-template-columns:340px 1fr 230px;gap:18px}
+.s7 .eli{display:flex;flex-direction:column;justify-content:center;padding:12px 18px}
+.s7 .eli p{font-size:16.5px;line-height:1.42}
+.loopc{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:12px 16px}
+.loopc .lbl{margin-bottom:0}
+.loopc .lbl span{text-transform:none;letter-spacing:0;font-family:var(--mono);font-weight:600;color:var(--ink);font-size:14px}
+.loopc .dg .cap{font-size:15px;letter-spacing:.04em}
+.loopc .dg .s{font-size:13.5px}
+.mgr{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:14px 18px}
+.mgr .t-h b{font-size:18px}
+.mgr .t-h .ic{color:var(--indigo)}
+.mgr p{font-size:15px;line-height:1.4;color:var(--ink2)}
+
+.s8 .body{display:flex;flex-direction:column;gap:14px}
+.s8 .rowA{display:grid;grid-template-columns:640px 1fr;gap:20px;height:392px}
+.s8 .rowA > .card{display:flex;flex-direction:column;gap:10px;padding:14px 20px}
+.s8 .t-h .ib{width:36px;height:36px;border-radius:11px}
+.s8 .t-h .ib .ic{width:19px;height:19px}
+.s8 .rowA .t-h .pill{margin-left:auto}
+.s8 .rowA .dg{margin:auto 0}
+.desk .dg .s{font-size:14px}
+.tcall .dg .cap{font-size:11.5px}
+.s8 .note{font-size:15.5px;line-height:1.4;color:var(--ink2);padding:8px 12px;border-radius:10px;background:rgba(6,182,212,.09)}
+.s8 .note b{color:var(--ink)}
+.s8 .rowB{flex:1;min-height:0;display:flex;flex-direction:column}
+.kit-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr) 400px;gap:16px}
+.kit{display:flex;flex-direction:column;gap:9px;padding:14px 16px}
+.kit .t-h b{font-size:18px}
+.kit .pill{align-self:flex-start}
+.kit code{font-family:var(--mono);font-size:13.5px;color:#6D28D9;background:#F5F3FF;padding:1px 5px;border-radius:5px;white-space:normal}
+.kit .robo{margin-top:auto;padding-top:8px;border-top:1px dashed rgba(99,102,241,.25);font-size:13px;color:var(--ink3)}
+.kit .robo b{color:var(--violet);font-weight:700}
+.guard{display:flex;flex-direction:column;gap:10px;padding:14px 18px;background:linear-gradient(135deg,#FFFBEB 0%,#FFF1F2 100%);border-color:#FDE68A}
+.guard .t-h b{font-size:18px}
+.guard ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.guard li{display:flex;align-items:center;gap:9px;font-size:15px;color:#3F3F46}
+.guard li .ic{width:17px;height:17px;color:#E11D48}
+
+.cn{position:absolute;width:275px;height:160px;padding:15px 18px;display:flex;flex-direction:column;gap:6px}
+.cn.top{background:linear-gradient(#fff,#fff) padding-box,var(--grad) border-box;border:2px solid transparent}
+.st-top{display:flex;align-items:baseline;gap:10px}
+.st-n{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--violet)}
+.st-top b{font-size:26px}
+.role{font-size:19px;font-weight:700}
+.ours{margin-top:auto;display:flex;gap:8px;font-size:14.5px;line-height:1.35;color:#0E7490;background:rgba(6,182,212,.09);border-radius:10px;padding:7px 10px}
+.ours .ic{width:16px;height:16px;margin-top:2px}
+.chain{position:absolute;left:0;top:0;pointer-events:none}
+.lim-b{position:absolute;width:112px;padding:7px 8px;border-radius:12px;background:#FFF1F2;box-shadow:inset 0 0 0 1.5px #FDA4AF,0 8px 18px -12px rgba(225,29,72,.5);text-align:center}
+.lim-b small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.16em;color:#E11D48}
+.lim-b span{display:block;margin-top:2px;font-size:13.5px;font-weight:600;line-height:1.25;color:#9F1239}
+.axis{position:absolute;left:70px;right:70px;top:594px;display:flex;align-items:center;gap:16px;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}
+.axis i{flex:1;height:4px;border-radius:4px;background:var(--grad)}
+.axis span:last-child{color:var(--mint)}
+.key{position:absolute;left:70px;right:70px;top:626px;height:60px;display:flex;align-items:center;justify-content:center;gap:14px;font-size:26px;font-weight:700;border-radius:18px;background:#fff;box-shadow:var(--shadow),inset 0 0 0 1.5px rgba(139,92,246,.35)}
+.key .ic{width:26px;height:26px;color:var(--violet)}
+.takeaways{position:absolute;left:70px;right:70px;top:704px;height:134px;display:grid;grid-template-columns:repeat(3,1fr) 300px;gap:18px}
+.tk{display:flex;gap:14px;align-items:flex-start;padding:16px 18px}
+.tk .num{width:30px;height:30px;font-size:15px}
+.tk b{display:block;font-size:18px;margin-bottom:4px}
+.tk p{font-size:15px;line-height:1.38;color:var(--ink2)}
+.thanks{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:20px;background:linear-gradient(#fff,#fff) padding-box,var(--grad) border-box;border:2px solid transparent;box-shadow:var(--shadow)}
+.thanks b{font-size:38px;font-weight:800;letter-spacing:-.02em}
+.thanks span{font-size:18px;color:var(--ink2)}
+
+.ix button{font-family:inherit}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}}
+.pop{animation:pop .45s cubic-bezier(.2,.75,.25,1)}
+.seg{display:inline-flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.8);box-shadow:inset 0 0 0 1px #FDE68A}
+.seg button{border:0;background:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:13.5px;font-weight:700;color:#92400E;transition:background .25s,color .25s,box-shadow .25s}
+.seg button .ic{width:15px;height:15px}
+.seg button:hover{background:rgba(253,230,138,.5)}
+.seg button.on{background:var(--grad);color:#fff;box-shadow:0 6px 14px -6px rgba(79,70,229,.6)}
+.ix-hint{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#B45309;background:rgba(255,255,255,.75);padding:4px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px #FDE68A}
+.ix-hint .ic{width:15px;height:15px}
+
+.same .ix-row{display:grid;grid-template-columns:440px 1fr 240px 1fr 458px;align-items:center;height:96px;margin-top:6px}
+.chips{display:flex;flex-direction:column;gap:14px}
+.chip{position:relative;z-index:1;display:flex;align-items:center;gap:10px;height:41px;padding:0 14px 0 16px;border:0;border-radius:20px;background:#fff;box-shadow:0 5px 12px -6px rgba(79,70,229,.3),inset 0 0 0 1.5px #C7D2FE;font-size:16px;color:var(--ink);text-align:left;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .45s cubic-bezier(.2,.75,.25,1),box-shadow .2s}
+.chip:hover{box-shadow:0 8px 18px -8px rgba(79,70,229,.45),inset 0 0 0 1.5px #8B5CF6}
+.chip.drag{z-index:5;cursor:grabbing;transition:box-shadow .2s;box-shadow:0 18px 30px -12px rgba(79,70,229,.55),inset 0 0 0 2px #8B5CF6}
+.chip.sent{box-shadow:0 0 0 4px rgba(139,92,246,.18),inset 0 0 0 2px #8B5CF6}
+.chip span{flex:1}
+.chip .grip{width:16px;height:16px;color:var(--ink3)}
+.wire{position:relative;height:3px;margin:0 12px 0 6px;border-radius:3px;color:#A78BFA;background:repeating-linear-gradient(90deg,currentColor 0 6px,transparent 6px 11px);transition:color .3s}
+.wire::after{content:"";position:absolute;right:-1px;top:50%;width:9px;height:9px;border-top:3px solid currentColor;border-right:3px solid currentColor;transform:translateY(-50%) rotate(45deg)}
+.wire i{position:absolute;top:50%;left:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(139,92,246,.55),0 0 14px 4px rgba(6,182,212,.6);opacity:0}
+.wire.go i{animation:zip .6s ease-in forwards}
+@keyframes zip{0%{left:0;opacity:1}85%{opacity:1}100%{left:100%;opacity:0}}
+.wire.no{color:#FB7185}.wire.ok{color:#34D399}
+.llm-drop{position:relative;height:76px;display:flex;align-items:center;gap:14px;padding:0 20px;border-radius:20px;background:var(--grad);color:#fff;box-shadow:0 10px 22px -10px rgba(79,70,229,.6);transition:transform .25s,box-shadow .25s}
+.llm-drop::before{content:"";position:absolute;inset:-8px;border-radius:27px;border:2px dashed rgba(139,92,246,.6);opacity:0;transition:opacity .2s}
+.same.dragging .llm-drop::before{opacity:1}
+.llm-drop.over{transform:scale(1.06);box-shadow:0 0 0 10px rgba(139,92,246,.16),0 14px 28px -10px rgba(79,70,229,.7)}
+.llm-drop .ic{width:36px;height:36px}
+.llm-drop.think .ic{animation:think .5s ease-in-out infinite alternate}
+@keyframes think{to{transform:scale(1.18)}}
+.llm-drop b{display:block;font-size:19px}
+.llm-drop small{display:block;font-size:14px;opacity:.92}
+.ans{height:94px;display:flex;align-items:center;gap:12px;padding:0 18px;border-radius:20px;background:rgba(255,255,255,.55);border:2px dashed #E2C98A;transition:background .3s,border-color .3s}
+.ans.no{background:#FFF1F2;border:2px solid #FDA4AF}
+.ans.ok{background:#ECFDF5;border:2px solid #34D399}
+.ans-ic{width:26px;height:26px;color:#C8A86B}
+.ans.no .ans-ic{color:#E11D48}.ans.ok .ans-ic{color:#059669}
+.ans-t{flex:1;min-width:0}
+.same .ans-t p{margin:0;font-size:16px;line-height:1.3;color:#A8A29E;min-height:21px}
+.same .ans.no p{color:#9F1239;font-weight:600}
+.same .ans.ok p{color:#065F46;font-weight:700}
+.conf{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);visibility:hidden}
+.ans.no .conf,.ans.ok .conf{visibility:visible}
+.ans.no .conf{color:#F43F5E}.ans.ok .conf{color:#10B981}
+.conf i{position:relative;flex:1;height:7px;border-radius:4px;background:rgba(148,163,184,.25);overflow:hidden}
+.conf i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--c,0%);border-radius:4px;background:currentColor;transition:width .9s cubic-bezier(.2,.75,.25,1)}
+.same .conf em{min-width:38px;text-align:right;font-style:normal;font-weight:800;color:inherit}
+
+.s5 .eli.book{justify-content:flex-start;gap:10px}
+.book-h{display:flex;align-items:center;gap:10px}
+.book-h .seg{margin-left:auto}
+.book-q{font-size:16px;line-height:1.38;color:#3F3F46}
+.book-q b{color:#B45309}
+.book-a{min-height:68px;display:flex;align-items:center;gap:12px;padding:9px 14px;border-radius:14px;background:rgba(255,255,255,.6);border:1.5px dashed #E2C98A;font-size:15px;color:#78716C;transition:background .3s,border-color .3s}
+.book-a > .ic{width:26px;height:26px}
+.book-a.no{background:#FFF1F2;border:1.5px solid #FDA4AF}
+.book-a.ok{background:#ECFDF5;border:1.5px solid #34D399}
+.book-a b{display:block;font-size:17px;color:var(--ink)}
+.book-a small{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13.5px;margin-top:3px;color:var(--ink2)}
+.src{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:12px;font-weight:600;color:#047857;background:#fff;padding:2px 8px;border-radius:999px;box-shadow:inset 0 0 0 1px #6EE7B7}
+.src .ic{width:13px;height:13px}
+.pipe .skip{transition:opacity .45s,filter .45s}
+.pipe.closed .skip{opacity:.18;filter:grayscale(1)}
+.pipe.open .brk{animation:pop .5s cubic-bezier(.2,.75,.25,1)}
+
+.s7 .eli.room-card{justify-content:flex-start;gap:8px}
+.room-h{display:flex;align-items:center;gap:8px}
+.room-h .seg{margin-left:auto}
+.room-h .seg button{padding:4px 10px;font-size:13px}
+.room{position:relative;height:96px;border-radius:12px;overflow:hidden;background:linear-gradient(#FFFFFF 0 56%,#FEF3C7 56%);box-shadow:inset 0 0 0 1.5px #FDE68A;transition:box-shadow .4s}
+.room.clean{box-shadow:inset 0 0 0 2px #34D399,0 0 0 4px rgba(16,185,129,.15)}
+.tbox{position:absolute;left:246px;top:60px;width:48px;height:28px;border-radius:6px;display:grid;place-items:center;font-size:10px;font-weight:800;letter-spacing:.14em;color:#fff;background:linear-gradient(135deg,#8B5CF6,#A855F7)}
+.toy{position:absolute;width:18px;height:18px;transition:left .45s ease,top .45s ease,transform .45s ease,opacity .45s ease}
+.toy.t1{left:92px;top:66px;border-radius:50%;background:#EC4899}
+.toy.t2{left:146px;top:70px;border-radius:4px;background:#F59E0B;transform:rotate(14deg)}
+.toy.t3{left:196px;top:64px;width:20px;background:#06B6D4;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.rbt{position:absolute;left:8px;top:54px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;background:var(--grad);box-shadow:0 6px 14px -6px rgba(79,70,229,.7);transition:left .45s ease,top .45s ease,box-shadow .3s}
+.rbt .ic{width:19px;height:19px}
+.rbt.scan{box-shadow:0 0 0 6px rgba(6,182,212,.25),0 0 22px 6px rgba(6,182,212,.45)}
+.bubble{position:absolute;left:48px;top:6px;right:8px;padding:5px 10px;border-radius:10px 10px 10px 2px;background:#EEF2FF;box-shadow:inset 0 0 0 1px #C7D2FE;font-size:12px;line-height:1.3;color:var(--indigo);opacity:0;transform:translateY(5px);transition:opacity .3s,transform .3s}
+.room.talk .bubble{opacity:1;transform:none}
+.clean-b{position:absolute;left:50%;top:10px;display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,#10B981,#06B6D4);opacity:0;transform:translate(-50%,6px);transition:opacity .35s,transform .35s}
+.clean-b .ic{width:14px;height:14px}
+.room.clean .clean-b{opacity:1;transform:translate(-50%,0)}
+.room-s{font-size:15px;line-height:1.38;color:#3F3F46;min-height:42px}
+.room-s b{color:#B45309}
+
+.run-btn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;border:0;cursor:pointer;padding:5px 13px;border-radius:999px;background:var(--grad);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:none;box-shadow:0 6px 14px -6px rgba(79,70,229,.6)}
+.run-btn .ic{width:13px;height:13px}
+.run-btn:disabled{opacity:.55;cursor:default}
+.loopc .lp{transition:opacity .3s}
+.loopc .lp > rect:first-of-type{transition:fill .3s,stroke .3s,stroke-width .3s}
+.loopc.run .lp:not(.hot):not(.bad){opacity:.35}
+.loopc .lp.hot > rect:first-of-type{fill:#F5F3FF;stroke:#8B5CF6;stroke-width:3}
+.loopc .lp.hot > rect.n-ok{fill:#D1FAE5;stroke:#10B981}
+.loopc .lp.bad > rect:first-of-type{fill:#FFF1F2;stroke:#F43F5E;stroke-width:3}
+.loopc .lp-msg{transition:fill .3s}
+.loopc .lp.bad .lp-msg{fill:#BE123C;font-weight:700}
+.loopc .lp.hot .lp-msg{fill:#6D28D9;font-weight:700}
+
+.nav{position:fixed;right:16px;bottom:16px;z-index:10;display:flex;gap:8px;opacity:0;transition:opacity .3s}
+.nav.show{opacity:1}
+.nav button{width:38px;height:38px;border:0;border-radius:12px;background:rgba(255,255,255,.95);color:var(--indigo);box-shadow:var(--shadow),inset 0 0 0 1px var(--line);cursor:pointer;display:grid;place-items:center}
+.nav button:hover{background:#EEF2FF}
+.nav .ic{width:18px;height:18px}
+@media (prefers-reduced-motion: reduce){
+*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important}
+}
+@media print{
+@page{size:1600px 900px;margin:0}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{width:1600px;height:auto;overflow:visible;background:#fff}
+body::before,#bg,.nav{display:none}
+#stage{position:static;margin:0;transform:none;width:1600px;height:auto}
+.slide{position:relative;width:1600px;height:900px;opacity:1;visibility:visible;overflow:hidden;break-after:page;page-break-after:always;
+background:radial-gradient(38% 34% at 12% 18%,rgba(139,92,246,.16),transparent 70%),radial-gradient(34% 30% at 88% 12%,rgba(6,182,212,.14),transparent 70%),radial-gradient(40% 38% at 84% 88%,rgba(236,72,153,.08),transparent 70%),#F7F9FF}
+.slide:last-child{break-after:auto;page-break-after:auto}
+[data-f]{opacity:1!important;transform:none!important}
+.conn path{stroke-dashoffset:0!important}
+.slide .rise,.slide.active .rise,.slide.active .bar i,.slide.active .jb-fill{animation:none!important}
+.typing{width:calc(var(--n,39) * 1ch + 4px)!important;animation:none!important;border-color:transparent}
+}
+
+/* ===== 中文注释浮层（追加，不改原样式） ===== */
+.notebtn{position:absolute;right:28px;bottom:20px;z-index:40;
+  border:1px solid rgba(79,70,229,.35);background:rgba(255,255,255,.92);
+  color:#4F46E5;border-radius:99px;padding:7px 15px;font:600 13px/1.4 "Microsoft YaHei",system-ui,sans-serif;
+  cursor:pointer;box-shadow:0 4px 14px -6px rgba(79,70,229,.4);transition:.18s}
+.notebtn:hover{background:#4F46E5;color:#fff;border-color:#4F46E5}
+.note-ov{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;
+  background:rgba(15,23,42,.55);backdrop-filter:blur(3px);padding:24px}
+.note-ov.on{display:flex}
+.note-card{width:min(860px,94vw);max-height:86vh;overflow:auto;background:#fff;border-radius:18px;
+  padding:26px 30px 30px;box-shadow:0 30px 80px -20px rgba(15,23,42,.45);position:relative;
+  font:14.5px/1.75 "Microsoft YaHei",system-ui,sans-serif;color:#0F172A}
+.note-card h3{margin:0 0 6px;font-size:20px;font-weight:750;letter-spacing:-.01em;color:#1e1b4b}
+.note-card .nlead{background:#EEF2FF;border-left:4px solid #4F46E5;border-radius:8px;padding:10px 14px;
+  font-size:14.5px;color:#312e81;margin:10px 0 14px}
+.note-card p{margin:9px 0}
+.note-card code{font-family:Consolas,monospace;background:#f1f5f9;border-radius:4px;padding:1px 5px;font-size:13px}
+.note-card .nglos{width:100%;border-collapse:collapse;font-size:13.5px;margin:12px 0}
+.note-card .nglos th{background:#f8fafc;text-align:left;font-weight:650;border-bottom:1px solid #e5e7eb;padding:7px 9px}
+.note-card .nglos td{border-bottom:1px solid #eef2f7;padding:7px 9px;vertical-align:top}
+.note-card .nglos td:nth-child(1){width:26%}
+.note-card .nglos b{font-family:Consolas,monospace;font-size:12.6px;color:#4338ca}
+.note-card .nglos .t2{color:#64748b;font-size:12.6px}
+.note-card .nmore{margin-top:14px;background:#FFFBEB;border-left:4px solid #F59E0B;border-radius:8px;
+  padding:10px 14px;font-size:13.8px;color:#78350f}
+.note-card .nclose{position:absolute;top:14px;right:16px;border:0;background:#f1f5f9;border-radius:99px;
+  width:32px;height:32px;font-size:17px;cursor:pointer;color:#475569;line-height:1}
+.note-card .nclose:hover{background:#e2e8f0}
+.note-card .nhint{display:block;margin-top:16px;font-size:12.5px;color:#94a3b8}
+/* 学习框架页 */
+.fw-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px}
+.fw-col{background:rgba(255,255,255,.86);border:1px solid rgba(99,102,241,.18);border-radius:14px;
+  padding:14px 15px;box-shadow:0 8px 24px -16px rgba(79,70,229,.35)}
+.fw-col .fh{display:flex;align-items:center;gap:7px;font-weight:750;font-size:14.5px;color:#312e81;margin-bottom:6px}
+.fw-col .fn{font:700 11px/1 Consolas,monospace;color:#8B5CF6;background:#F5F3FF;border-radius:6px;padding:3px 6px}
+.fw-col .fw{font-size:11.8px;color:#64748b;margin-bottom:8px}
+.fw-col ul{margin:0;padding-left:16px;font-size:12.6px;line-height:1.7;color:#334155}
+.fw-col li{margin:3px 0}
+.fw-col .fok{margin-top:8px;font-size:11.8px;color:#047857;background:#ECFDF5;border-radius:6px;padding:5px 8px}
+.fw-foot{margin-top:14px;background:rgba(255,255,255,.8);border:1px solid rgba(99,102,241,.16);border-radius:12px;
+  padding:11px 16px;font-size:13px;color:#475569}
+.fw-foot b{color:#4338ca}
+.fw-drills{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.fw-drill{background:rgba(255,255,255,.78);border:1px solid rgba(99,102,241,.14);border-radius:12px;padding:11px 13px}
+.fw-drill .dn{font:700 10.5px/1 Consolas,monospace;color:#7C3AED;background:#F5F3FF;border-radius:5px;padding:3px 6px;display:inline-block}
+.fw-drill b{display:block;font-size:12.6px;color:#312e81;margin:6px 0 3px}
+.fw-drill p{margin:0;font-size:11.6px;line-height:1.65;color:#475569}
+@media (max-width:1100px){.fw-drills{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:1100px){.fw-grid{grid-template-columns:repeat(2,1fr)}}
+
+</style>
+</head>
+
+<body>
+
+
+
+
+
+<!-- ==================== Canvas, icon library, stage ==================== -->
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<!-- icon library + shared diagram defs -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <lineargradient id="dg-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4F46E5"></stop><stop offset=".55" stop-color="#8B5CF6"></stop><stop offset="1" stop-color="#06B6D4"></stop></lineargradient>
+    <filter id="dg-sh" x="-20%" y="-40%" width="140%" height="200%"><fedropshadow dx="0" dy="5" stddeviation="6" flood-color="#4F46E5" flood-opacity=".16"></fedropshadow></filter>
+    <marker id="arw" viewbox="0 0 10 10" refx="8" refy="5" markerunits="userSpaceOnUse" markerwidth="11" markerheight="11" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8B5CF6" /></marker>
+    <marker id="arw-g" viewbox="0 0 10 10" refx="8" refy="5" markerunits="userSpaceOnUse" markerwidth="11" markerheight="11" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#10B981" /></marker>
+    <marker id="arw-r" viewbox="0 0 10 10" refx="8" refy="5" markerunits="userSpaceOnUse" markerwidth="11" markerheight="11" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F43F5E" /></marker>
+  </defs>
+  <symbol id="i-brain" viewbox="0 0 24 24"><path d="M9.5 3.5A2.5 2.5 0 0 0 7 6a3 3 0 0 0-2.5 4.5A3 3 0 0 0 6 16a3 3 0 0 0 3.5 4.5 1.5 1.5 0 0 0 2.5-1V5a1.5 1.5 0 0 0-2.5-1.5zM14.5 3.5A2.5 2.5 0 0 1 17 6a3 3 0 0 1 2.5 4.5A3 3 0 0 1 18 16a3 3 0 0 1-3.5 4.5 1.5 1.5 0 0 1-2.5-1V5a1.5 1.5 0 0 1 2.5-1.5z" /></symbol>
+  <symbol id="i-bulb" viewbox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z" /></symbol>
+  <symbol id="i-chat" viewbox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9.5h8M8 12.5h5" /></symbol>
+  <symbol id="i-book" viewbox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 1h13v-3" /><path d="M8 7h7M8 10.5h5" /></symbol>
+  <symbol id="i-search" viewbox="0 0 24 24"><circle cx="11" cy="11" r="6"></circle><path d="M20 20l-4.5-4.5" /></symbol>
+  <symbol id="i-doc" viewbox="0 0 24 24"><path d="M6 3h8l4 4v14H6z" /><path d="M14 3v4h4M9 12h6M9 16h6" /></symbol>
+  <symbol id="i-spark" viewbox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" /><path d="M19 16l.7 1.6 1.6.7-1.6.7L19 21l-.7-1.6-1.6-.7 1.6-.7z" /></symbol>
+  <symbol id="i-tool" viewbox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z" /></symbol>
+  <symbol id="i-plug" viewbox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4" /></symbol>
+  <symbol id="i-eye" viewbox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3"></circle></symbol>
+  <symbol id="i-loop" viewbox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7" /><path d="M20 4v4h-4" /></symbol>
+  <symbol id="i-check" viewbox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></symbol>
+  <symbol id="i-x" viewbox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></symbol>
+  <symbol id="i-graph" viewbox="0 0 24 24"><circle cx="5" cy="6" r="2.2"></circle><circle cx="19" cy="6" r="2.2"></circle><circle cx="12" cy="12" r="2.2"></circle><circle cx="7" cy="19" r="2.2"></circle><circle cx="18" cy="18" r="2.2"></circle><path d="M6.8 7.3l3.4 3.3M17.2 7.3l-3.4 3.3M10.6 13.7l-2.4 3.5M13.8 13.5l2.6 3" /></symbol>
+  <symbol id="i-layers" viewbox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z" /><path d="M3 13l9 5 9-5" /></symbol>
+  <symbol id="i-shield" viewbox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /><path d="M9 12l2 2 4-4" /></symbol>
+  <symbol id="i-clock" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2" /></symbol>
+  <symbol id="i-lock" viewbox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></symbol>
+  <symbol id="i-coin" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2" /></symbol>
+  <symbol id="i-user" viewbox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0" /></symbol>
+  <symbol id="i-robot" viewbox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3" /><path d="M12 4v4M9.5 13h.01M14.5 13h.01M3 12.5v3M21 12.5v3" /><circle cx="12" cy="3.5" r="1"></circle></symbol>
+  <symbol id="i-backpack" viewbox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0v12H6z" /><path d="M9 4.5V4a3 3 0 0 1 6 0v.5M6 14h12M10 14v2" /></symbol>
+  <symbol id="i-wand" viewbox="0 0 24 24"><path d="M4 20L15 9" /><path d="M14 3.5l1 2 2 1-2 1-1 2-1-2-2-1 2-1zM19 11l.7 1.3 1.3.7-1.3.7L19 15l-.7-1.3-1.3-.7 1.3-.7z" /></symbol>
+  <symbol id="i-arrow" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
+  <symbol id="i-left" viewbox="0 0 24 24"><path d="M15 6l-6 6 6 6" /></symbol>
+  <symbol id="i-right" viewbox="0 0 24 24"><path d="M9 6l6 6-6 6" /></symbol>
+  <symbol id="i-full" viewbox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></symbol>
+  <symbol id="i-snow" viewbox="0 0 24 24"><path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10M9 4l3 2 3-2M9 20l3-2 3 2" /></symbol>
+  <symbol id="i-question" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01" /></symbol>
+  <symbol id="i-building" viewbox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16M9 21v-4h6v4M8 8h2M14 8h2M8 12h2M14 12h2" /></symbol>
+  <symbol id="i-steer" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="2.5"></circle><path d="M3.5 10.5h6M14.5 10.5h6M12 14.5V21" /></symbol>
+  <symbol id="i-cap" viewbox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z" /><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6" /></symbol>
+  <symbol id="i-key" viewbox="0 0 24 24"><circle cx="8" cy="15" r="4"></circle><path d="M11 12l9-9M17 6l3 3M14.5 8.5l2 2" /></symbol>
+  <symbol id="i-filter" viewbox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z" /></symbol>
+  <symbol id="i-compass" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M15.5 8.5l-2 5-5 2 2-5z" /></symbol>
+  <symbol id="i-flag" viewbox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5" /></symbol>
+  <symbol id="i-move" viewbox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3" /></symbol>
+  <symbol id="i-grip" viewbox="0 0 24 24"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="3.2" /></symbol>
+  <symbol id="i-play" viewbox="0 0 24 24"><path d="M7 4.5l12 7.5-12 7.5z" /></symbol>
+</svg>
+
+<main id="stage">
+<!-- ==================== 1 · TITLE ==================== -->
+<section class="slide s1" data-j="0" aria-label="Title">
+  <div class="kicker rise"><span class="pulse-dot"></span>IMM SP 组会</div>
+  <h1 class="hero-title rise" style="--i:1">从 <span class="gt">「提问」</span> 到 <span class="gt">「交付」</span></h1>
+  <div class="prompt-chip rise" style="--i:3">
+    <span class="pc-tag"><svg class="ic"><use href="#i-wand" /></svg>提示词</span>
+    <span class="pc-gt mono">&gt;</span>
+    <span class="typing mono">帮我把这份目录（TOC）做成表格空壳</span>
+  </div>
+<!-- Modified 2026-11-09: move labels outside icon circles -->
+<div class="mini-route rise" style="--i:5" aria-hidden="true">
+  <div class="line">
+    <span class="spark"></span>
+  </div>
+
+  <span class="mr-item">
+    <span class="mr-dot">
+      <svg class="ic"><use href="#i-brain" /></svg>
+    </span>
+    <b>大语言模型<span class="zh-t">LLM</span></b>
+  </span>
+
+  <span class="mr-item">
+    <span class="mr-dot">
+      <svg class="ic"><use href="#i-steer" /></svg>
+    </span>
+    <b>提示词<span class="zh-t">Prompt</span></b>
+  </span>
+
+  <span class="mr-item">
+    <span class="mr-dot">
+      <svg class="ic"><use href="#i-book" /></svg>
+    </span>
+    <b>检索增强生成<span class="zh-t">RAG</span></b>
+  </span>
+
+  <span class="mr-item">
+    <span class="mr-dot">
+      <svg class="ic"><use href="#i-robot" /></svg>
+    </span>
+    <b>智能体<span class="zh-t">Agent</span></b>
+  </span>
+
+  <span class="mr-item">
+    <span class="mr-dot done">
+      <svg class="ic"><use href="#i-check" /></svg>
+    </span>
+    <b>交付了</b>
+  </span>
+</div>
+  <p class="hook rise" style="--i:6">一切，都从一句话开始。</p>
+  <div class="presenter rise" style="--i:7">主讲： <b>周迅</b> · 2026 年 11 月</div>
+
+  <button class="notebtn ix" data-note="0" onclick="openNote(0)">💬 中文注释</button>
+</section>
+<!-- ==================== 2 · BIG PICTURE ==================== -->
+<section class="slide s2" data-j="0" aria-label="The big picture">
+  <header class="head">
+    <div class="why rise"><b>总览</b>四层能力，一层加一样本事</div>
+    <h2 class="title rise" style="--i:1">大语言模型 → 提示词 → 检索增强生成 → <span class="gt">智能体</span></h2>
+  </header>
+
+  <div class="map">
+    <div class="ly ly4" data-f="3">
+      <div class="ly-h"><span class="ly-ic"><svg class="ic"><use href="#i-robot" /></svg></span><span class="ly-n">04</span><b>智能体<span class="zh-t">Agent</span></b><span>+ 手脚、工具，和干活循环</span></div>
+    </div>
+    <div class="ly ly3" data-f="2">
+      <div class="ly-h"><span class="ly-ic"><svg class="ic"><use href="#i-book" /></svg></span><span class="ly-n">03</span><b>检索增强生成<span class="zh-t">RAG</span></b><span>+ 一本翻得开的书（你的文档）</span></div>
+    </div>
+    <div class="ly ly2" data-f="1">
+      <div class="ly-h"><span class="ly-ic"><svg class="ic"><use href="#i-steer" /></svg></span><span class="ly-n">02</span><b>提示词<span class="zh-t">Prompt</span></b><span>+ 说得清楚的话</span></div>
+    </div>
+    <div class="ly ly1 rise" style="--i:2">
+      <div class="ly-h"><span class="ly-ic"><svg class="ic"><use href="#i-brain" /></svg></span><span class="ly-n">01</span><b>大语言模型<span class="zh-t">LLM</span></b><span>核心：一个大脑</span></div>
+      <div class="core">
+        <span class="core-brain"><svg class="ic"><use href="#i-brain" /></svg></span>
+        <span class="core-cap">会接话（猜下一个词）</span>
+      </div>
+    </div>
+  </div>
+
+  <svg class="map-links" viewbox="0 0 1600 900" width="1600" height="900" aria-hidden="true">
+    <g class="rise" style="--i:3"><path d="M868 463H1006" stroke="#4F46E5" /><circle cx="868" cy="463" r="4" fill="#4F46E5"></circle></g>
+    <g data-f="1"><path d="M902 389H1006" stroke="#8B5CF6" /><circle cx="902" cy="389" r="4" fill="#8B5CF6"></circle></g>
+    <g data-f="2"><path d="M936 315H1006" stroke="#06B6D4" /><circle cx="936" cy="315" r="4" fill="#06B6D4"></circle></g>
+    <g data-f="3"><path d="M970 241H1006" stroke="#10B981" /><circle cx="970" cy="241" r="4" fill="#10B981"></circle></g>
+  </svg>
+
+  <div class="lad l4" style="top:216px" data-f="3"><i></i>把活干完<small>「交付」</small></div>
+  <div class="lad l3" style="top:290px" data-f="2"><i></i>用你的资料聊</div>
+  <div class="lad l2" style="top:364px" data-f="1"><i></i>按你的要求聊</div>
+  <div class="lad l1 rise" style="top:438px;--i:3"><i></i>凭它知道的聊<small>聊天</small></div>
+
+  <div class="next" data-f="3"><span>从最底下开始</span><b>下一层：大语言模型（LLM）→</b></div>
+
+  <button class="notebtn ix" data-note="1" onclick="openNote(1)">💬 中文注释</button>
+</section>
+<!-- ==================== 3 · LLM ==================== -->
+<section class="slide s3" data-j="1" aria-label="What is an LLM">
+  <header class="head">
+    <div class="why rise"><b>第 1 层</b>所有 AI 工具背后的引擎</div>
+    <h2 class="title rise" style="--i:1">大语言模型<span class="zh-t">LLM</span>： <span class="gt">猜下一个词</span></h2>
+    <p class="sub rise" style="--i:2">大语言模型（Large Language Model）—— 一次写一个字。</p>
+  </header>
+  <div class="body">
+    <div class="rowA">
+      <div class="card nw rise" style="--i:3">
+        <div>
+          <div class="lbl">猜下一个词</div>
+          <div class="nw-q mono">小猫坐在 <span class="blank"></span></div>
+<div class="bar top"><span>垫子</span><i style="--w:62%"></i><em>62%</em></div>
+<div class="bar"><span>沙发</span><i style="--w:18%"></i><em>18%</em></div>
+<div class="bar"><span>地板</span><i style="--w:12%"></i><em>12%</em></div>
+<div class="bar"><span>屋顶</span><i style="--w:8%"></i><em>8%</em></div>
+        </div>
+        <svg class="dg" viewbox="0 0 470 150" width="470" height="150" role="img" aria-label="Next-word loop: the text goes into the LLM, it picks mat, adds it, and guesses again">
+          <text class="cap c" x="235" y="12">一次只猜一个词</text>
+          <rect class="nd sh" x="0" y="30" width="196" height="46" rx="12" />
+          <text class="m c" x="98" y="58" style="font-size:14px">小猫坐在</text>
+          <path class="ed" d="M198 53H236" />
+          <rect class="ndg sh" x="240" y="26" width="86" height="54" rx="14" />
+          <use href="#i-brain" class="ico" x="272" y="31" width="22" height="22" style="color:#fff" />
+          <text class="c b w" x="283" y="72">LLM</text>
+          <path class="ed" d="M328 53H366" />
+          <rect class="nd2 sh" x="370" y="30" width="86" height="46" rx="12" />
+          <text class="m c b" x="413" y="58" style="fill:#4F46E5">垫子</text>
+          <path class="ed fl" d="M413 78V116H98V80" />
+          <rect class="nd" x="150" y="103" width="210" height="27" rx="13.5" />
+          <text class="s c" x="255" y="121">接上 → 再猜下一个</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="card train" data-f="1">
+      <div class="lbl">大脑是怎么炼成的</div>
+      <div class="train-row">
+        <div class="art"><span class="disc"><svg class="ic"><use href="#i-book" /></svg></span><b>一座巨大的图书馆</b><small>上万亿字的文字</small></div>
+        <div class="proc"><span class="pname gt">第 1 步 · 预训练（Pre-training）</span><div class="dotline"></div><span class="tagline">把整座图书馆读一遍</span></div>
+        <div class="art"><span class="disc"><svg class="ic"><use href="#i-brain" /></svg></span><b>基础模型</b><small>知道很多 —— 但只会接着往下写</small></div>
+        <div class="proc"><span class="pname gt">第 2 步 · 后训练（Post-training）</span><div class="dotline" style="--dd:.9s"></div><span class="tagline">去上「礼仪学校」</span></div>
+        <div class="art"><span class="disc hi"><svg class="ic"><use href="#i-chat" /></svg></span><b>聊天助手</b><small>ChatGPT, Copilot Chat</small></div>
+      </div>
+    </div>
+
+    <div class="limits" data-f="2">
+      <div class="lbl">但它只会用「训练时学过的」……</div>
+      <div class="lim-grid">
+<div class="card lim"><span class="ib warn"><svg class="ic"><use href="#i-snow" /></svg></span>
+  <div><b>知识被冻住了</b><p class="kid">只知道训练截止那天之前的数据。</p></div></div>
+<div class="card lim"><span class="ib warn"><svg class="ic"><use href="#i-building" /></svg></span>
+  <div><b>不知道你的世界</b><p class="kid">它没读过你们的标准作业程序（SOP）、规范和研究数据。</p></div></div>
+<div class="card lim"><span class="ib warn"><svg class="ic"><use href="#i-chat" /></svg></span>
+  <div><b>只会说</b><p class="kid">它能告诉你怎么做 —— 但不会替你做。</p></div></div>
+<div class="card lim"><span class="ib warn"><svg class="ic"><use href="#i-question" /></svg></span>
+  <div><b>会自信地瞎猜</b><p class="kid">不确定时，它会编一个很像真的答案（“幻觉” hallucination）。</p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="next" data-f="2"><span>我们没法天天重训它的大脑 —— 但能控制「喂给它什么」</span><b>下一层：提示词（Prompt）→</b></div>
+
+  <button class="notebtn ix" data-note="2" onclick="openNote(2)">💬 中文注释</button>
+</section>
+<!-- ==================== 4 · PROMPT ==================== -->
+<section class="slide s4" data-j="2" aria-label="Prompt">
+  <header class="head">
+    <div class="why rise"><b>为什么</b>模型改不了 —— 但你的输入可以改</div>
+    <h2 class="title rise" style="--i:1">提示词<span class="zh-t">Prompt</span>： <span class="gt">把要求说清楚</span></h2>
+  </header>
+  <div class="body">
+    <div class="eli same ix rise" style="--i:2">
+      <div class="same-h"><span class="tag"><svg class="ic"><use href="#i-bulb" /></svg>例子</span><b>同一个大脑，说法不同 → 答案不同</b><span class="ix-hint"><svg class="ic"><use href="#i-move" /></svg><span>把一句话丢给大语言模型（LLM）</span></span></div>
+      <div class="ix-row">
+        <div class="chips">
+          <button type="button" class="chip" data-k="vague" title="Drag into the LLM (or click)"><svg class="ic" style="color:#94A3B8"><use href="#i-chat" /></svg><span>「随便来点吃的。」</span><svg class="ic grip"><use href="#i-grip" /></svg></button>
+          <button type="button" class="chip" data-k="clear" title="Drag into the LLM (or click)"><svg class="ic" style="color:#8B5CF6"><use href="#i-chat" /></svg><span>「小份芝士披萨，不要洋葱，切八块。」</span><svg class="ic grip"><use href="#i-grip" /></svg></button>
+        </div>
+        <span class="wire in" aria-hidden="true"><i></i></span>
+        <div class="llm-drop"><svg class="ic"><use href="#i-brain" /></svg><div><b>同一个厨师</b><small>= 同一个大语言模型（LLM）</small></div></div>
+        <span class="wire out" aria-hidden="true"><i></i></span>
+        <div class="ans" aria-live="polite"><svg class="ic ans-ic"><use href="#i-chat" /></svg><div class="ans-t"><p>答案会出现在这里</p><div class="conf">把握<i></i><em></em></div></div></div>
+      </div>
+    </div>
+
+    <div class="tech" data-f="1">
+      <div class="lbl">提示词工程（Prompt engineering）—— 怎么问</div>
+      <div class="tech-grid">
+        <div class="card tcard">
+          <div class="t-h"><b>零样本（Zero-shot，直接问）</b><span class="pill">直接问</span></div>
+          <div class="code">把「头痛」翻译成法语。</div>
+        </div>
+        <div class="card tcard">
+          <div class="t-h"><b>少样本（Few-shot，给例子）</b><span class="pill">先给几个例子</span></div>
+          <div class="code">头痛 <i>→</i> 神经系统疾病
+恶心 <i>→</i> 胃肠道疾病
+皮疹 <i>→</i> <mark>?</mark></div>
+        </div>
+        <div class="card tcard">
+          <div class="t-h"><b>思维链（Chain of Thought）</b><span class="pill">把步骤写出来</span></div>
+          <div class="code">问：3 盒 × 4 片，吃了 2 片，还剩多少？
+答：3 × 4 = 12 <i>→</i> 12 − 2 = 10。答案：10
+现在用同样的方法，一步步解我的题。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row3">
+      <div class="card anat" data-f="2">
+        <div class="t-h"><svg class="ic"><use href="#i-layers" /></svg><b>一张好指令单的解剖图</b><span class="pill">5 个部分 · 当场说清，不用重训</span></div>
+        <svg class="dg" viewbox="0 0 780 126" width="780" height="126" role="img" aria-label="A good prompt has five blocks: role, goal, background, constraints and output format. Together they go into the LLM and produce your shell in your format">
+          <g>
+            <rect class="nd" x="0" y="0" width="440" height="22" rx="11" /><rect x="0" y="0" width="120" height="22" rx="11" fill="#4F46E5" />
+            <text class="tg" x="60" y="15">ROLE</text><text class="s" x="134" y="16">你是一名统计程序员。</text>
+          </g>
+          <g>
+            <rect class="nd" x="0" y="26" width="440" height="22" rx="11" /><rect x="0" y="26" width="120" height="22" rx="11" fill="#6D28D9" />
+            <text class="tg" x="60" y="41">GOAL</text><text class="s" x="134" y="42">帮我把目录做成表格空壳。</text>
+          </g>
+          <g>
+            <rect class="nd" x="0" y="52" width="440" height="22" rx="11" /><rect x="0" y="52" width="120" height="22" rx="11" fill="#8B5CF6" />
+            <text class="tg" x="60" y="67">BACKGROUND</text><text class="s" x="134" y="68">III 期研究，ADaM 数据集。</text>
+          </g>
+          <g>
+            <rect class="nd" x="0" y="78" width="440" height="22" rx="11" /><rect x="0" y="78" width="120" height="22" rx="11" fill="#0891B2" />
+            <text class="tg" x="60" y="93">CONSTRAINTS</text><text class="s" x="134" y="94">按我们的空壳模板，不用真实数据。</text>
+          </g>
+          <g>
+            <rect class="nd" x="0" y="104" width="440" height="22" rx="11" /><rect x="0" y="104" width="120" height="22" rx="11" fill="#06B6D4" />
+            <text class="tg" x="60" y="119">OUTPUT FORMAT</text><text class="s" x="134" y="120">目录每条一张空壳表。</text>
+          </g>
+          <path d="M448 2Q458 2 458 12V51Q458 63 468 63Q458 63 458 75V114Q458 124 448 124" fill="none" stroke="#8B5CF6" stroke-width="2" />
+          <path class="ed" d="M472 63H506" />
+          <rect class="ndg sh" x="510" y="37" width="92" height="52" rx="14" />
+          <use href="#i-brain" class="ico" x="522" y="52" width="22" height="22" style="color:#fff" />
+          <text class="b w" x="550" y="69">LLM</text>
+          <path class="ed g" d="M604 63H636" />
+          <rect class="n-ok sh" x="640" y="23" width="140" height="80" rx="16" />
+          <use href="#i-check" class="ico" x="698" y="31" width="24" height="24" style="color:#059669" />
+          <text class="c b" x="710" y="75" style="fill:#047857">你的空壳，</text>
+          <text class="c b" x="710" y="93" style="fill:#047857">你的格式</text>
+        </svg>
+      </div>
+      <div class="card build" data-f="3">
+        <div class="t-h"><span class="ib"><svg class="ic"><use href="#i-spark" /></svg></span><b>一句话能造出什么？</b></div>
+        <div class="build-row">
+          <div class="bstep"><b><svg class="ic"><use href="#i-book" /></svg>技能（Skill）</b><span class="pill">给 AI 的 SOP</span></div>
+          <span class="barr"><svg class="ic"><use href="#i-arrow" /></svg></span>
+          <div class="bstep"><b><svg class="ic"><use href="#i-tool" /></svg>工具（Tool）</b><span class="pill">一个能反复用的脚本</span></div>
+          <span class="barr"><svg class="ic"><use href="#i-arrow" /></svg></span>
+          <div class="bstep"><b><svg class="ic"><use href="#i-robot" /></svg>Agent</b><span class="pill">角色 + 技能 + 工具</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="next" data-f="3"><span>一句话装不下 10,000 份文档 —— 而且，哪几份才重要？</span><b>下一层：检索增强生成（RAG）→</b></div>
+
+  <button class="notebtn ix" data-note="3" onclick="openNote(3)">💬 中文注释</button>
+</section>
+<!-- ==================== 5 · RAG BASICS ==================== -->
+<section class="slide s5" data-j="3" aria-label="RAG">
+  <header class="head">
+    <div class="why rise"><b>为什么</b>一句话装不下你所有的文档</div>
+    <h2 class="title rise" style="--i:1">检索增强生成<span class="zh-t">RAG</span>： <span class="gt">先查文档，再回答</span></h2>
+  </header>
+  <div class="body">
+    <div class="row1">
+      <div class="eli book ix rise" style="--i:2">
+        <div class="book-h"><span class="tag"><svg class="ic"><use href="#i-bulb" /></svg>例子</span>
+          <div class="seg" role="group" aria-label="Exam mode">
+            <button type="button" data-m="closed"><svg class="ic"><use href="#i-brain" /></svg>闭卷</button>
+            <button type="button" data-m="open"><svg class="ic"><use href="#i-book" /></svg>开卷</button>
+          </div>
+        </div>
+        <div class="book-q"><b>考题：</b> 研究 X 里，末次给药后多少天还要收集不良事件（AE）？</div>
+        <div class="book-a" aria-live="polite"></div>
+      </div>
+      <div class="card pipe rise" style="--i:3">
+        <div class="pgrid">
+          <div class="brk R skip"><span>检索（Retrieve）</span></div>
+          <div class="brk A skip"><span>增强（Augment）</span></div>
+          <div class="brk G"><span>生成（Generate）</span></div>
+          <div class="pn"><span class="ib soft"><svg class="ic"><use href="#i-user" /></svg></span>你的问题</div>
+          <div class="dotline skip"></div>
+          <div class="pn skip"><span class="ib r"><svg class="ic"><use href="#i-search" /></svg></span>搜你的文档库</div>
+          <div class="dotline skip" style="--dd:.3s"></div>
+          <div class="pn skip"><span class="ib r"><svg class="ic"><use href="#i-doc" /></svg></span>最相关的几段</div>
+          <div class="dotline skip" style="--dd:.6s"></div>
+          <div class="pn skip"><span class="ib a"><svg class="ic"><use href="#i-layers" /></svg></span>拼好的话</div>
+          <div class="dotline skip" style="--dd:.9s"></div>
+          <div class="pn"><span class="ib g"><svg class="ic"><use href="#i-brain" /></svg></span>LLM</div>
+          <div class="dotline" style="--dd:1.2s"></div>
+          <div class="pn"><span class="ib g"><svg class="ic"><use href="#i-check" /></svg></span>答案 + 出处</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row2">
+      <div class="card tree" data-f="1">
+        <div class="lbl">拼好的话里有什么？</div>
+<pre class="aug-code" aria-label="Python example of building an augmented prompt"><span class="v">问题（question）</span> = <span class="st">&quot;研究 X 里，末次给药后多少天还要收集 AE？&quot;</span>
+
+<span class="cm"># 1 检索：从你的文档库里取最相关的几段</span>
+<span class="v">片段（snippets）</span> = <span class="fn">搜索（search）</span>(library, question, top_k=<span class="nu">2</span>)
+<span class="cm">#  [&quot;方案 §8.3：末次给药后 30 天内收集 AE。&quot;,</span>
+<span class="cm">#   &quot;SAP §6.1：TEAE 窗口 = 末次给药 + 30 天。&quot;]</span>
+<span class="v">拼好的背景（context）</span> = <span class="st">&quot;\n&quot;</span>.<span class="fn">拼起来（join）</span>(snippets)
+
+<span class="cm"># 2 增强：指令 + 背景 + 问题</span>
+<span class="v">提示词（prompt）</span> = <span class="kw">f</span><span class="st">&quot;&quot;&quot;<span class="p-ins">你是一名临床编程助手。
+只根据下面的背景回答，并注明出处。</span>
+
+<span class="p-ctx">背景：
+{context}</span>
+
+<span class="p-q">问题：{question}</span>&quot;&quot;&quot;</span>
+
+<span class="cm"># 3 生成</span>
+<span class="v">答案（answer）</span> = <span class="fn">模型（llm）</span>(prompt)</pre>
+      </div>
+      <div class="card whyrag" data-f="2">
+        <div class="lbl">为什么要检索增强生成（RAG）？它补上了大语言模型（LLM）的短板</div>
+        <div class="why-list">
+          <div><span class="ib soft"><svg class="ic"><use href="#i-clock" /></svg></span><div><b>新鲜</b><p class="kid">用的是最新的文档。</p></div></div>
+          <div><span class="ib soft"><svg class="ic"><use href="#i-lock" /></svg></span><div><b>私有</b><p class="kid">用你自己的文档 —— 不用重训。</p></div></div>
+          <div><span class="ib soft"><svg class="ic"><use href="#i-shield" /></svg></span><div><b>可信</b><p class="kid">能给出处那一页。</p></div></div>
+          <div><span class="ib soft"><svg class="ic"><use href="#i-coin" /></svg></span><div><b>便宜</b><p class="kid">更新文档就行，不用动模型。</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="next" data-f="2"><span>普通搜索还是会找错页</span><b>下一层：检索增强生成（RAG）的五种类型 →</b></div>
+
+  <button class="notebtn ix" data-note="4" onclick="openNote(4)">💬 中文注释</button>
+</section>
+<!-- ==================== 6 · RAG FLAVORS ==================== -->
+<section class="slide s6" data-j="3" aria-label="RAG flavors">
+  <header class="head">
+    <div class="why rise"><b>为什么</b>普通搜索会漏掉正确的那一页</div>
+    <h2 class="title rise" style="--i:1"><span class="gt">5 种</span> 常见检索增强生成（RAG）</h2>
+  </header>
+  <div class="body">
+    <div class="fl-row">
+      <div class="card fl" data-f="1">
+        <div class="fl-h"><span class="ib soft"><svg class="ic"><use href="#i-book" /></svg></span><b>标准 RAG</b></div>
+        <svg class="dg" viewbox="0 0 240 292" role="img" aria-label="Question, search by meaning, pages that sound alike, LLM, answer">
+          <rect class="nd2" x="65" y="0" width="110" height="30" rx="15" /><text class="c" x="120" y="20">Question</text>
+          <path class="ed" d="M120 30V50" />
+          <rect class="nd sh" x="30" y="54" width="180" height="34" rx="10" />
+          <use href="#i-search" class="ico" x="42" y="61" width="20" height="20" style="color:#4F46E5" />
+          <text x="70" y="76">按意思搜</text>
+          <path class="ed" d="M120 88V108" />
+          <rect class="nd sh" x="30" y="112" width="180" height="50" rx="10" />
+          <use href="#i-doc" class="ico" x="42" y="127" width="20" height="20" style="color:#4F46E5" />
+          <text x="70" y="133">意思相近的</text><text x="70" y="151">页面</text>
+          <path class="ed" d="M120 162V196" />
+          <rect class="nd sh" x="70" y="200" width="100" height="34" rx="10" />
+          <use href="#i-brain" class="ico" x="84" y="207" width="20" height="20" style="color:#4F46E5" /><text class="b" x="112" y="222">LLM</text>
+          <path class="ed" d="M120 234V252" />
+          <rect class="ndg sh" x="65" y="256" width="110" height="34" rx="17" /><text class="c b w" x="120" y="278">Answer</text>
+        </svg>
+        <div class="weak">弱点：漏掉精确的代码和名字</div>
+      </div>
+      <span class="fl-arr" data-f="2"><svg class="ic"><use href="#i-arrow" /></svg></span>
+      <div class="card fl" data-f="2">
+        <div class="fl-h"><span class="ib soft"><svg class="ic"><use href="#i-key" /></svg></span><b>混合 RAG</b></div>
+        <svg class="dg" viewbox="0 0 240 292" role="img" aria-label="Question split into meaning search and keyword search, merged into one list, LLM, answer">
+          <rect class="nd2" x="65" y="0" width="110" height="30" rx="15" /><text class="c" x="120" y="20">Question</text>
+          <path class="ed" d="M104 30C104 42 60 38 60 50" />
+          <path class="ed" d="M136 30C136 42 180 38 180 50" />
+          <rect class="nd sh" x="4" y="54" width="112" height="46" rx="10" />
+          <text class="c b" x="60" y="73">Meaning</text><text class="c s" x="60" y="91">“sounds like”</text>
+          <rect class="nd sh" x="124" y="54" width="112" height="46" rx="10" />
+          <text class="c b" x="180" y="73">Keywords</text><text class="c s m" x="180" y="91">AESER</text>
+          <path class="ed" d="M60 100C60 110 100 106 104 118" />
+          <path class="ed" d="M180 100C180 110 140 106 136 118" />
+          <rect class="nd sh" x="40" y="122" width="160" height="40" rx="10" />
+          <use href="#i-layers" class="ico" x="54" y="132" width="20" height="20" style="color:#4F46E5" />
+          <text x="82" y="147">合并成一张</text>
+          <path class="ed" d="M120 162V196" />
+          <rect class="nd sh" x="70" y="200" width="100" height="34" rx="10" />
+          <use href="#i-brain" class="ico" x="84" y="207" width="20" height="20" style="color:#4F46E5" /><text class="b" x="112" y="222">LLM</text>
+          <path class="ed" d="M120 234V252" />
+          <rect class="ndg sh" x="65" y="256" width="110" height="34" rx="17" /><text class="c b w" x="120" y="278">Answer</text>
+        </svg>
+        <div class="weak">弱点：找到什么就信什么</div>
+      </div>
+      <span class="fl-arr" data-f="3"><svg class="ic"><use href="#i-arrow" /></svg></span>
+      <div class="card fl" data-f="3">
+        <div class="fl-h"><span class="ib soft"><svg class="ic"><use href="#i-filter" /></svg></span><b>纠正型 RAG</b></div>
+        <svg class="dg" viewbox="0 0 240 292" role="img" aria-label="Question, search, grade the pages; if poor, search again; if good, LLM, answer">
+          <rect class="nd2" x="65" y="0" width="110" height="30" rx="15" /><text class="c" x="120" y="20">Question</text>
+          <path class="ed" d="M120 30V50" />
+          <rect class="nd sh" x="50" y="54" width="140" height="34" rx="10" />
+          <use href="#i-search" class="ico" x="64" y="61" width="20" height="20" style="color:#4F46E5" />
+          <text x="94" y="76">Search</text>
+          <path class="ed" d="M120 88V112" />
+          <rect class="n-q sh" x="30" y="116" width="180" height="40" rx="20" />
+          <use href="#i-filter" class="ico" x="44" y="126" width="20" height="20" style="color:#D97706" />
+          <text class="b" x="72" y="141">给找到的页面打分</text>
+          <path class="ed r fl" d="M210 136H228V71H194" />
+          <text class="no" x="222" y="106" text-anchor="end" style="font-size:12px">不合格</text>
+          <path class="ed g" d="M120 156V196" />
+          <text class="yes" x="146" y="181" style="font-size:12px">合格</text>
+          <rect class="nd sh" x="70" y="200" width="100" height="34" rx="10" />
+          <use href="#i-brain" class="ico" x="84" y="207" width="20" height="20" style="color:#4F46E5" /><text class="b" x="112" y="222">LLM</text>
+          <path class="ed" d="M120 234V252" />
+          <rect class="ndg sh" x="65" y="256" width="110" height="34" rx="17" /><text class="c b w" x="120" y="278">Answer</text>
+        </svg>
+        <div class="weak">弱点：事实是碎的 —— 拼不出全貌</div>
+      </div>
+      <span class="fl-arr" data-f="4"><svg class="ic"><use href="#i-arrow" /></svg></span>
+      <div class="card fl" data-f="4">
+        <div class="fl-h"><span class="ib soft"><svg class="ic"><use href="#i-graph" /></svg></span><b>图谱 RAG</b></div>
+        <svg class="dg" viewbox="0 0 240 292" role="img" aria-label="Question goes into a knowledge map linking a drug, two studies and two side effects; the connected facts go to the LLM, then the answer">
+          <rect class="nd2" x="65" y="0" width="110" height="30" rx="15" /><text class="c" x="120" y="20">Question</text>
+          <path class="ed" d="M120 30V46" />
+          <rect x="6" y="50" width="228" height="128" rx="14" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.5" stroke-dasharray="5 4" />
+          <text class="cap" x="18" y="66">知识地图</text>
+          <g stroke="#A78BFA" stroke-width="2">
+            <path d="M120 112L48 92M120 112L194 92M120 112L56 152M120 112L186 152M48 92L56 152M194 92L186 152" />
+          </g>
+          <circle cx="120" cy="112" r="12" fill="#4F46E5"></circle>
+          <g fill="#fff" stroke="#8B5CF6" stroke-width="2.5">
+            <circle cx="48" cy="92" r="7"></circle><circle cx="194" cy="92" r="7"></circle><circle cx="56" cy="152" r="7"></circle><circle cx="186" cy="152" r="7"></circle>
+          </g>
+          <text class="c b" x="120" y="140" style="font-size:12.5px">药物 A</text>
+          <text class="c s" x="48" y="82">研究 1</text>
+          <text class="c s" x="194" y="82">研究 2</text>
+          <text class="c s" x="56" y="172">头痛</text>
+          <text class="c s" x="186" y="172">恶心</text>
+          <path class="ed" d="M120 178V196" />
+          <rect class="nd sh" x="70" y="200" width="100" height="34" rx="10" />
+          <use href="#i-brain" class="ico" x="84" y="207" width="20" height="20" style="color:#4F46E5" /><text class="b" x="112" y="222">LLM</text>
+          <path class="ed" d="M120 234V252" />
+          <rect class="ndg sh" x="65" y="256" width="110" height="34" rx="17" /><text class="c b w" x="120" y="278">Answer</text>
+        </svg>
+        <div class="weak">弱点：步骤事先定好了 —— 更像流程图</div>
+      </div>
+      <span class="fl-arr" data-f="5"><svg class="ic"><use href="#i-arrow" /></svg></span>
+      <div class="card fl" data-f="5">
+        <div class="fl-h"><span class="ib"><svg class="ic"><use href="#i-compass" /></svg></span><b>智能体式 RAG</b></div>
+        <svg class="dg" viewbox="0 0 240 292" role="img" aria-label="Question goes to an agent, which searches docs, data and web again and again until it has enough, then the LLM answers">
+          <rect class="nd2" x="65" y="0" width="110" height="30" rx="15" /><text class="c" x="120" y="20">Question</text>
+          <path class="ed" d="M120 30V52" />
+          <rect class="ndg sh" x="62" y="56" width="116" height="40" rx="12" />
+          <use href="#i-robot" class="ico" x="76" y="66" width="20" height="20" style="color:#fff" />
+          <text class="b w" x="102" y="81">Agent</text>
+          <use href="#i-loop" class="ico" x="188" y="64" width="24" height="24" style="color:#8B5CF6" />
+          <path class="ed both" d="M98 96L44 117" />
+          <path class="ed both" d="M120 96V117" />
+          <path class="ed both" d="M142 96L196 117" />
+          <rect class="nd sh" x="2" y="122" width="72" height="30" rx="10" /><text class="c" x="38" y="142">文档</text>
+          <rect class="nd sh" x="84" y="122" width="72" height="30" rx="10" /><text class="c" x="120" y="142">数据</text>
+          <rect class="nd sh" x="166" y="122" width="72" height="30" rx="10" /><text class="c" x="202" y="142">网页</text>
+          <text class="s c" x="120" y="172">直到查够了</text>
+          <path class="ed" d="M120 178V196" />
+          <rect class="nd sh" x="70" y="200" width="100" height="34" rx="10" />
+          <use href="#i-brain" class="ico" x="84" y="207" width="20" height="20" style="color:#4F46E5" /><text class="b" x="112" y="222">LLM</text>
+          <path class="ed" d="M120 234V252" />
+          <rect class="ndg sh" x="65" y="256" width="110" height="34" rx="17" /><text class="c b w" x="120" y="278">Answer</text>
+        </svg>
+        <div class="best">最适合：多步问题 —— 下一步查哪，AI 自己定</div>
+      </div>
+    </div>
+    <div class="product" data-f="6">
+      <span class="ib"><svg class="ic"><use href="#i-spark" /></svg></span>
+      <p><b>真实产品里：</b> Microsoft 365 Copilot 会搜你的邮件、文件、聊天和会议，让答案有据可依 —— 微软把这个「工作上下文层」叫 <b class="gt">Work IQ</b>。</p>
+    </div>
+  </div>
+  <div class="next" data-f="6"><span>智能体式 RAG 让 AI 自己决定去哪查 —— 下一步，让它 <i>动手</i>。</span><b>下一层：智能体（Agent）→</b></div>
+
+  <button class="notebtn ix" data-note="5" onclick="openNote(5)">💬 中文注释</button>
+</section>
+<!-- ==================== 7 · AGENT ==================== -->
+<section class="slide s7" data-j="4" aria-label="Agent">
+  <header class="head">
+    <div class="why rise"><b>为什么</b>检索增强生成（RAG）能回答，但不会动手</div>
+    <h2 class="title rise" style="--i:1">智能体<span class="zh-t">Agent</span>： <span class="gt">你的博士小助手</span></h2>
+  </header>
+
+  <svg class="robot rise" style="--i:2" viewbox="0 0 480 500" width="400" height="417" role="img" aria-label="An agent drawn as a robot">
+    <defs>
+      <lineargradient id="rg-body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#EEF2FF"></stop></lineargradient>
+      <lineargradient id="rg-stroke" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"></stop><stop offset=".5" stop-color="#8B5CF6"></stop><stop offset="1" stop-color="#06B6D4"></stop></lineargradient>
+      <lineargradient id="rg-brain" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A78BFA"></stop><stop offset="1" stop-color="#F472B6"></stop></lineargradient>
+      <lineargradient id="rg-visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#312E81"></stop><stop offset="1" stop-color="#1E1B4B"></stop></lineargradient>
+      <lineargradient id="rg-mint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A7F3D0"></stop><stop offset="1" stop-color="#5EEAD4"></stop></lineargradient>
+      <lineargradient id="rg-arm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C7D2FE"></stop><stop offset="1" stop-color="#A5B4FC"></stop></lineargradient>
+      <radialgradient id="rg-floor"><stop offset="0" stop-color="#8B5CF6" stop-opacity=".22"></stop><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"></stop></radialgradient>
+      <radialgradient id="rg-eyeglow"><stop offset="0" stop-color="#22D3EE" stop-opacity=".9"></stop><stop offset="1" stop-color="#22D3EE" stop-opacity="0"></stop></radialgradient>
+      <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><fedropshadow dx="0" dy="10" stddeviation="12" flood-color="#4F46E5" flood-opacity=".2"></fedropshadow></filter>
+    </defs>
+    <!-- loop platform -->
+    <ellipse cx="240" cy="458" rx="190" ry="40" fill="url(#rg-floor)"></ellipse>
+    <ellipse class="loop-ring" cx="240" cy="458" rx="160" ry="28" fill="none" stroke="url(#rg-stroke)" stroke-width="3" stroke-dasharray="16 10"></ellipse>
+    <path id="loopPath" d="M80 458a160 28 0 1 0 320 0a160 28 0 1 0-320 0" fill="none" />
+    <circle r="6" fill="#4F46E5"><animatemotion dur="4.5s" repeatcount="indefinite"><mpath href="#loopPath"></mpath></animatemotion></circle>
+    <circle r="6" fill="#06B6D4"><animatemotion dur="4.5s" begin="-1.5s" repeatcount="indefinite"><mpath href="#loopPath"></mpath></animatemotion></circle>
+    <circle r="6" fill="#EC4899"><animatemotion dur="4.5s" begin="-3s" repeatcount="indefinite"><mpath href="#loopPath"></mpath></animatemotion></circle>
+
+    <g class="bot" filter="url(#soft)">
+      <!-- backpack (memory & knowledge) -->
+      <rect x="98" y="214" width="50" height="130" rx="16" fill="url(#rg-mint)" stroke="#10B981" stroke-width="2.5" />
+      <path d="M108 244h28M108 266h28M108 288h20" stroke="#047857" stroke-width="2.5" stroke-linecap="round" opacity=".55" />
+      <!-- legs & feet -->
+      <rect x="184" y="350" width="34" height="72" rx="12" fill="url(#rg-body)" stroke="url(#rg-stroke)" stroke-width="3" />
+      <rect x="262" y="350" width="34" height="72" rx="12" fill="url(#rg-body)" stroke="url(#rg-stroke)" stroke-width="3" />
+      <rect x="170" y="414" width="60" height="22" rx="11" fill="#E0E7FF" stroke="url(#rg-stroke)" stroke-width="3" />
+      <rect x="250" y="414" width="60" height="22" rx="11" fill="#E0E7FF" stroke="url(#rg-stroke)" stroke-width="3" />
+      <!-- arms -->
+      <path d="M146 228 Q104 262 88 326" fill="none" stroke="url(#rg-arm)" stroke-width="22" stroke-linecap="round" />
+      <path d="M334 228 Q376 262 392 326" fill="none" stroke="url(#rg-arm)" stroke-width="22" stroke-linecap="round" />
+      <!-- torso -->
+      <rect x="135" y="198" width="210" height="160" rx="30" fill="url(#rg-body)" stroke="url(#rg-stroke)" stroke-width="3" />
+      <circle cx="166" cy="228" r="6" fill="#10B981"></circle>
+      <circle cx="186" cy="228" r="6" fill="#F59E0B"></circle>
+      <!-- handbook (skills) in pocket -->
+      <g transform="rotate(-8 309 240)">
+        <rect x="292" y="210" width="34" height="44" rx="4" fill="#8B5CF6" />
+        <rect x="296" y="214" width="26" height="36" rx="2" fill="#A78BFA" />
+        <text x="309" y="236" text-anchor="middle" font-size="10" font-weight="800" fill="#fff" font-family="Segoe UI, sans-serif">SOP</text>
+      </g>
+      <rect x="284" y="232" width="50" height="38" rx="9" fill="#F5F3FF" stroke="#A78BFA" stroke-width="2.5" />
+      <!-- MCP port -->
+      <rect class="port-glow" x="194" y="280" width="92" height="36" rx="18" fill="none" stroke="#22D3EE" stroke-width="3" opacity=".7" />
+      <rect x="202" y="287" width="76" height="22" rx="11" fill="url(#rg-visor)" />
+      <rect x="216" y="295" width="48" height="6" rx="3" fill="#22D3EE" />
+      <text x="240" y="336" text-anchor="middle" font-size="13" font-weight="800" letter-spacing="2" fill="#7C3AED" font-family="Segoe UI, sans-serif">MCP</text>
+      <!-- hands + tools -->
+      <circle cx="86" cy="340" r="18" fill="#E0E7FF" stroke="url(#rg-stroke)" stroke-width="3"></circle>
+      <circle cx="394" cy="340" r="18" fill="#E0E7FF" stroke="url(#rg-stroke)" stroke-width="3"></circle>
+      <line x1="76" y1="354" x2="68" y2="362" stroke="#4F46E5" stroke-width="5" stroke-linecap="round"></line>
+      <circle cx="56" cy="376" r="16" fill="rgba(6,182,212,.15)" stroke="#4F46E5" stroke-width="5"></circle>
+      <path d="M392 358v-8h30v8" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linejoin="round" />
+      <rect x="372" y="358" width="70" height="44" rx="8" fill="#FDE68A" stroke="#F59E0B" stroke-width="2.5" />
+      <path d="M372 374h70" stroke="#F59E0B" stroke-width="2.5" />
+      <rect x="400" y="369" width="14" height="10" rx="2" fill="#F59E0B" />
+      <!-- neck, ears, head -->
+      <rect x="222" y="182" width="36" height="20" rx="6" fill="#C7D2FE" />
+      <rect x="124" y="110" width="20" height="48" rx="9" fill="#C7D2FE" stroke="url(#rg-stroke)" stroke-width="3" />
+      <rect x="336" y="110" width="20" height="48" rx="9" fill="#C7D2FE" stroke="url(#rg-stroke)" stroke-width="3" />
+      <rect x="140" y="80" width="200" height="106" rx="34" fill="url(#rg-body)" stroke="url(#rg-stroke)" stroke-width="3" />
+      <!-- brain dome -->
+      <path d="M164 86A76 50 0 0 1 316 86Z" fill="url(#rg-brain)" stroke="url(#rg-stroke)" stroke-width="3" />
+      <path d="M194 76L220 58L260 58L286 76M220 58L240 78L260 58M194 76L240 78L286 76" fill="none" stroke="#fff" stroke-width="2" stroke-opacity=".75" />
+      <g fill="#fff">
+        <circle class="neuron" cx="194" cy="76" r="5"></circle><circle class="neuron" cx="220" cy="58" r="5"></circle><circle class="neuron" cx="260" cy="58" r="5"></circle><circle class="neuron" cx="286" cy="76" r="5"></circle><circle class="neuron" cx="240" cy="78" r="5"></circle>
+      </g>
+      <!-- antenna -->
+      <line x1="240" y1="40" x2="240" y2="16" stroke="#8B5CF6" stroke-width="4" stroke-linecap="round"></line>
+      <circle class="halo" cx="240" cy="12" r="10" fill="#EC4899" opacity=".35"></circle>
+      <circle cx="240" cy="12" r="7" fill="#EC4899"></circle>
+      <!-- visor + eyes -->
+      <rect x="160" y="104" width="160" height="62" rx="28" fill="url(#rg-visor)" />
+      <circle cx="205" cy="134" r="20" fill="url(#rg-eyeglow)" opacity=".6"></circle>
+      <circle cx="275" cy="134" r="20" fill="url(#rg-eyeglow)" opacity=".6"></circle>
+      <ellipse class="eye" cx="205" cy="134" rx="11" ry="12" fill="#22D3EE"></ellipse>
+      <ellipse class="eye" cx="275" cy="134" rx="11" ry="12" fill="#22D3EE"></ellipse>
+      <path d="M224 153Q240 160 256 153" fill="none" stroke="#22D3EE" stroke-width="3" stroke-linecap="round" opacity=".8" />
+    </g>
+  </svg>
+
+  <svg class="conns" viewbox="0 0 1600 900" width="1600" height="900" aria-hidden="true">
+    <g class="conn" data-f="1"><path pathlength="1" d="M520 252C630 252 680 254 755 254" /><circle class="a" cx="520" cy="252" r="4"></circle><circle class="t" cx="755" cy="254" r="6"></circle></g>
+    <g class="conn" data-f="2"><path pathlength="1" d="M520 352C610 352 640 308 703 308" /><circle class="a" cx="520" cy="352" r="4"></circle><circle class="t" cx="703" cy="308" r="6"></circle></g>
+    <g class="conn" data-f="3"><path pathlength="1" d="M520 452C600 452 630 429 690 429" /><circle class="a" cx="520" cy="452" r="4"></circle><circle class="t" cx="690" cy="429" r="6"></circle></g>
+    <g class="conn" data-f="4"><path pathlength="1" d="M520 552C590 552 620 481 660 481" /><circle class="a" cx="520" cy="552" r="4"></circle><circle class="t" cx="660" cy="481" r="6"></circle></g>
+    <g class="conn" data-f="5"><path pathlength="1" d="M1080 252C960 252 900 308 829 308" /><circle class="a" cx="1080" cy="252" r="4"></circle><circle class="t" cx="829" cy="308" r="6"></circle></g>
+    <g class="conn" data-f="6"><path pathlength="1" d="M1080 352C990 352 940 398 868 398" /><circle class="a" cx="1080" cy="352" r="4"></circle><circle class="t" cx="868" cy="398" r="6"></circle></g>
+    <g class="conn" data-f="7"><path pathlength="1" d="M1080 452C980 452 920 445 838 445" /><circle class="a" cx="1080" cy="452" r="4"></circle><circle class="t" cx="838" cy="445" r="6"></circle></g>
+    <g class="conn" data-f="8"><path pathlength="1" d="M1080 552C1020 552 990 578 933 578" /><circle class="a" cx="1080" cy="552" r="4"></circle><circle class="t" cx="933" cy="578" r="6"></circle></g>
+  </svg>
+<div class="card call" style="left:70px;top:208px" data-f="1">
+  <div class="call-h"><span class="num">1</span><svg class="ic"><use href="#i-brain" /></svg><b>大脑</b><span class="eq gt">= 大语言模型（LLM）</span></div>
+  <p>会想、会规划、决定下一步做什么。</p>
+</div>
+<div class="card call" style="left:70px;top:308px" data-f="2">
+  <div class="call-h"><span class="num">2</span><svg class="ic"><use href="#i-chat" /></svg><b>耳朵</b><span class="eq gt">= 提示词（Prompt）</span></div>
+  <p>听懂你的目标、规则，和你要的输出。</p>
+</div>
+<div class="card call" style="left:70px;top:408px" data-f="3">
+  <div class="call-h"><span class="num">3</span><svg class="ic"><use href="#i-backpack" /></svg><b>背包</b><span class="eq gt">= 记忆 + 知识</span></div>
+  <p>装着刚才的对话 + 能查的资料（RAG）。</p>
+</div>
+<div class="card call" style="left:70px;top:508px" data-f="4">
+  <div class="call-h"><span class="num">4</span><svg class="ic"><use href="#i-tool" /></svg><b>手</b><span class="eq gt">= 工具</span></div>
+  <p>真的做事：跑代码、读文件、写文件。</p>
+</div>
+<div class="card call" style="left:1080px;top:208px" data-f="5">
+  <div class="call-h"><span class="num">5</span><svg class="ic"><use href="#i-eye" /></svg><b>眼睛</b><span class="eq gt">= 观察</span></div>
+  <p>每做一步，先看一眼结果再决定下一步。</p>
+</div>
+<div class="card call" style="left:1080px;top:308px" data-f="6">
+  <div class="call-h"><span class="num">6</span><svg class="ic"><use href="#i-book" /></svg><b>口袋手册</b><span class="eq gt">= 技能</span></div>
+  <p>你们的 SOP —— 像口袋里的一张菜谱卡。</p>
+</div>
+<div class="card call" style="left:1080px;top:408px" data-f="7">
+  <div class="call-h"><span class="num">7</span><svg class="ic"><use href="#i-plug" /></svg><b>USB-C 接口</b><span class="eq gt">= 模型上下文协议（MCP）</span></div>
+  <p>模型上下文协议 —— 一个口，什么工具都插得上。</p>
+</div>
+<div class="card call" style="left:1080px;top:508px" data-f="8">
+  <div class="call-h"><span class="num">8</span><svg class="ic"><use href="#i-loop" /></svg><b>循环</b><span class="eq gt">= 想 → 做 → 看</span></div>
+  <p>试、看、改、再来 —— 直到做完。</p>
+</div>
+  <div class="bottom" data-f="9">
+    <div class="eli room-card ix">
+      <div class="room-h"><span class="tag"><svg class="ic"><use href="#i-bulb" /></svg>例子</span>
+        <div class="seg" role="group" aria-label="Who cleans the room?">
+          <button type="button" data-m="chat"><svg class="ic"><use href="#i-chat" /></svg>聊天机器人</button>
+          <button type="button" data-m="agent"><svg class="ic"><use href="#i-robot" /></svg>Agent</button>
+        </div>
+      </div>
+      <div class="room" aria-hidden="true">
+        <span class="tbox">箱子</span>
+        <span class="toy t1"></span><span class="toy t2"></span><span class="toy t3"></span>
+        <span class="rbt"><svg class="ic"><use href="#i-robot" /></svg></span>
+        <span class="bubble">「把玩具捡起来放进箱子，然后检查地板。」</span>
+        <span class="clean-b"><svg class="ic"><use href="#i-check" /></svg>干净</span>
+      </div>
+      <div class="room-s" aria-live="polite"></div>
+    </div>
+    <div class="card loopc ix">
+      <div class="lbl">一个循环的例子 <span>「帮我把这份目录做成表格空壳」</span><button type="button" class="run-btn"><svg class="ic"><use href="#i-play" /></svg>跑一遍循环</button></div>
+      <svg class="dg" viewbox="0 0 812 144" width="812" height="144" role="img" aria-label="Plan: read the TOC and pick the shell SOP. Act: look up standards and write the shell files. Observe: check every shell. If not done, fix and repeat; when done, report to you">
+        <g class="lp" data-k="fix">
+          <path class="ed fl" d="M575 92V126H95V96" />
+          <rect class="nd" x="180" y="113" width="310" height="26" rx="13" />
+          <text class="s c lp-msg" x="335" y="131">没做完？改一改，再来</text>
+        </g>
+        <g class="lp" data-k="plan">
+          <rect class="nd sh" x="0" y="0" width="190" height="92" rx="16" />
+          <text class="cap" x="16" y="25">1 · PLAN 想</text>
+          <rect x="128" y="11" width="50" height="20" rx="10" fill="#F5F3FF" stroke="#C4B5FD" /><text class="tg2" x="153" y="25">技能（Skill）</text>
+          <text class="s" x="16" y="56">读目录，</text>
+          <text class="s" x="16" y="76">挑出用哪张空壳模板</text>
+        </g>
+        <path class="ed" d="M190 46H236" />
+        <g class="lp" data-k="act">
+          <rect class="nd sh" x="240" y="0" width="190" height="92" rx="16" />
+          <text class="cap" x="256" y="25">2 · ACT 做</text>
+          <rect x="334" y="11" width="84" height="20" rx="10" fill="#F5F3FF" stroke="#C4B5FD" /><text class="tg2" x="376" y="25">RAG + Tools</text>
+          <text class="s" x="256" y="56">查标准，</text>
+          <text class="s" x="256" y="76">写出空壳文件</text>
+        </g>
+        <path class="ed" d="M430 46H476" />
+        <g class="lp" data-k="obs">
+          <rect class="nd sh" x="480" y="0" width="190" height="92" rx="16" />
+          <text class="cap" x="496" y="25">3 · OBSERVE 看</text>
+          <rect x="612" y="11" width="46" height="20" rx="10" fill="#F5F3FF" stroke="#C4B5FD" /><text class="tg2" x="635" y="25">眼睛</text>
+          <text class="s" x="496" y="56">逐个对照目录和模板</text>
+          <text class="s" x="496" y="76">检查每一张空壳</text>
+        </g>
+        <path class="ed g" d="M670 46H712" />
+        <g class="lp" data-k="done">
+          <rect class="n-ok sh" x="716" y="0" width="96" height="92" rx="16" />
+          <use href="#i-check" class="ico" x="752" y="12" width="24" height="24" style="color:#059669" />
+          <text class="c b" x="764" y="60" style="fill:#047857">向你</text>
+          <text class="c b" x="764" y="80" style="fill:#047857">汇报</text>
+        </g>
+      </svg>
+    </div>
+    <div class="card mgr">
+      <div class="t-h"><svg class="ic"><use href="#i-user" /></svg><b>你还是经理</b></div>
+      <p>任务说清 · SOP 给对 · 结果验收。</p>
+    </div>
+  </div>
+  <div class="next" data-f="9"><span>再聪明的实习生，也需要一个好的经理</span><b>下一层：回顾 →</b></div>
+
+  <button class="notebtn ix" data-note="6" onclick="openNote(6)">💬 中文注释</button>
+</section>
+<!-- ==================== 9 · RECAP ==================== -->
+<section class="slide s9" data-j="5" aria-label="Recap">
+  <header class="head">
+    <div class="why rise"><b>回顾</b>每一层，都在补上一层的短板</div>
+    <h2 class="title rise" style="--i:1">从 <span class="gt">「提问」</span> 到 <span class="gt">「交付」</span></h2>
+  </header>
+
+  <svg class="chain dg" viewbox="0 0 1600 900" width="1600" height="900" aria-hidden="true">
+    <path class="ed rise" style="--i:4" d="M345 490L459 437" />
+    <path class="ed rise" style="--i:5" d="M740 435L854 382" />
+    <path class="ed rise" style="--i:6" d="M1135 380L1249 327" />
+  </svg>
+<div class="card cn rise" style="--i:2;left:70px;top:410px">
+  <div class="st-top"><span class="st-n">01</span><b>大语言模型<span class="zh-t">LLM</span></b></div>
+  <span class="role gt">凭记忆说话</span>
+  <p class="ours"><svg class="ic"><use href="#i-wand" /></svg>讲得清「表格空壳」是什么 —— 只是泛泛地说。</p>
+</div>
+<div class="lim-b rise" style="--i:4;left:349px;top:355px"><small>短板</small><span>知识冻住了；不知道你的世界</span></div>
+<div class="card cn rise" style="--i:4;left:465px;top:355px">
+  <div class="st-top"><span class="st-n">02</span><b>提示词<span class="zh-t">Prompt</span></b></div>
+  <span class="role gt">按你说的来</span>
+  <p class="ours"><svg class="ic"><use href="#i-wand" /></svg>按你描述的格式，起草一张空壳。</p>
+</div>
+<div class="lim-b rise" style="--i:5;left:744px;top:300px"><small>短板</small><span>装不下你所有的文档</span></div>
+<div class="card cn rise" style="--i:5;left:860px;top:300px">
+  <div class="st-top"><span class="st-n">03</span><b>检索增强生成<span class="zh-t">RAG</span></b></div>
+  <span class="role gt">用你的资料说话</span>
+  <p class="ours"><svg class="ic"><use href="#i-wand" /></svg>用的是你真实的目录和标准。</p>
+</div>
+<div class="lim-b rise" style="--i:6;left:1139px;top:245px"><small>短板</small><span>还是只会说</span></div>
+<div class="card cn top rise" style="--i:6;left:1255px;top:245px">
+  <div class="st-top"><span class="st-n">04</span><b>智能体<span class="zh-t">Agent</span></b></div>
+  <span class="role gt">把活干完</span>
+  <p class="ours"><svg class="ic"><use href="#i-wand" /></svg>做出每一张空壳文件、自己检查、回来汇报。</p>
+</div>
+  <div class="axis rise" style="--i:7"><span>会说</span><i></i><span>「交付」</span></div>
+
+  <div class="key" data-f="1"><svg class="ic"><use href="#i-wand" /></svg>每一层，背后都还是那句话。 <span class="gt">话问得越好 → 交付得越好。</span></div>
+  <div class="takeaways" data-f="2">
+<div class="card tk"><span class="num">1</span><div><b>说具体，给背景</b><p>角色、目标、背景、约束、输出格式。</p></div></div>
+<div class="card tk"><span class="num">2</span><div><b>让它有据可查</b><p>指向正确的文档，并要求它标出处。</p></div></div>
+<div class="card tk"><span class="num">3</span><div><b>像管实习生一样管它</b><p>任务清楚、SOP 给对、危险步骤审批 —— 结果自己验收。</p></div></div>
+    <div class="thanks"><b class="gt">谢谢</b></div>
+  </div>
+
+  <button class="notebtn ix" data-note="7" onclick="openNote(7)">💬 中文注释</button>
+</section>
+
+<!-- ==================== 10 · 学习框架（新增） ==================== -->
+<section class="slide s10" data-j="5" aria-label="Learning framework">
+  <header class="head">
+    <div class="why rise"><b>附加</b>给会计人的 AI 学习框架 · 4 阶段 12 周</div>
+    <h2 class="title rise" style="--i:1">从 <span class="gt">会用</span> 到 <span class="gt">会管</span></h2>
+  </header>
+
+  <div class="fw-grid">
+    <div class="fw-col">
+      <div class="fh"><span class="fn">01</span>会用</div>
+      <div class="fw">第 1–2 周</div>
+      <ul>
+        <li>五段式写指令</li>
+        <li>让 AI 改一张表</li>
+        <li>对比两版差异</li>
+      </ul>
+      <div class="fok">✓ 你能预测它大概怎么答</div>
+    </div>
+    <div class="fw-col">
+      <div class="fh"><span class="fn">02</span>会查</div>
+      <div class="fw">第 3–6 周</div>
+      <ul>
+        <li>把制度交给它</li>
+        <li>问只有那份文件里有答案的问题</li>
+        <li>核对它标的页码</li>
+      </ul>
+      <div class="fok">✓ 答案有出处，能识别瞎编</div>
+    </div>
+    <div class="fw-col">
+      <div class="fh"><span class="fn">03</span>会做</div>
+      <div class="fw">第 7–10 周</div>
+      <ul>
+        <li>多步任务：读 → 算 → 检查 → 报告</li>
+        <li>给它工具和文件</li>
+        <li>让它自己发现问题重做</li>
+      </ul>
+      <div class="fok">✓ 能把它当初级同事用</div>
+    </div>
+    <div class="fw-col">
+      <div class="fh"><span class="fn">04</span>会管</div>
+      <div class="fw">第 11–12 周起</div>
+      <ul>
+        <li>写一份给 AI 的 SOP</li>
+        <li>定「什么必须问你」</li>
+        <li>记下踩过的坑</li>
+      </ul>
+      <div class="fok">✓ 能说出「要检查哪三处」</div>
+    </div>
+  </div>
+
+  <div class="fw-drills">
+    <div class="fw-drill"><span class="dn">第 1 月</span><b>让 AI 改一张表</b><p>把你的账龄表贴进去，用五段式让它改成「按客户分组 + 合计行」，再自己核对一遍数。</p></div>
+    <div class="fw-drill"><span class="dn">第 2 月</span><b>考它一个只有制度里才有的问题</b><p>把《费用报销制度》交给它，问「一线城市住宿上限」，看它能不能给出条号。</p></div>
+    <div class="fw-drill"><span class="dn">第 3 月</span><b>多步任务</b><p>读台账 → 按四档分龄 → 生成结果 → 自查合计 → 报告差异。</p></div>
+    <div class="fw-drill"><span class="dn">第 4 月</span><b>写一份你的 SOP</b><p>一页纸：什么它做、什么必须问你、检查哪三处。</p></div>
+  </div>
+
+  <div class="fw-foot">
+    <b>三条铁律</b>　① 不验证不采用　② 涉及钱 / 合规 / 对外的必须人签字　③ 把 SOP 写下来，让 AI 照做
+  </div>
+
+  <button class="notebtn ix" data-note="8" onclick="openNote(8)">💬 中文注释</button>
+</section>
+
+
+</main>
+
+<nav class="nav" aria-label="Slide navigation">
+  <button id="bPrev" type="button" title="Previous (←)" aria-label="Previous"><svg class="ic"><use href="#i-left" /></svg></button>
+  <button id="bNext" type="button" title="Next (→)" aria-label="Next"><svg class="ic"><use href="#i-right" /></svg></button>
+  <button id="bFs" type="button" title="Fullscreen (F)" aria-label="Fullscreen"><svg class="ic"><use href="#i-full" /></svg></button>
+</nav>
+<!-- ==================== Deck engine (navigation, fragments, interactive examples) ==================== -->
+<script>(() => {
+  'use strict';
+  const stage = document.getElementById('stage');
+  const slides = Array.from(stage.querySelectorAll('.slide'));
+  const N = slides.length;
+  const SHOW_ALL = new URLSearchParams(location.search).has('all');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const STOPS = ['大语言模型', '提示词', '检索增强生成', '智能体'];
+  const resets = [];
+  const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+  const pct = j => (j <= 1 ? 0 : Math.min(j - 1, 3) / 3 * 100);
+  /* journey-bar jump targets: first slide of each layer (1-based) */
+  const firstOf = j => slides.findIndex(s => Number(s.dataset.j) === j) + 1;
+  const link = (cls, text, target) => {
+    const a = document.createElement('a');
+    a.className = cls; a.textContent = text; a.href = '#' + target;
+    a.title = '跳到第 ' + target + ' 页';
+    return a;
+  };
+
+  /* journey bar + footer on every slide */
+  slides.forEach((s, i) => {
+    const j = Number(s.dataset.j) || 0;
+    const pj = i > 0 ? Number(slides[i - 1].dataset.j) || 0 : 0;
+    if (i > 0) {
+      const bar = document.createElement('div');
+      bar.className = 'jb' + (j >= 5 ? ' all' : '');
+      bar.style.setProperty('--from', (pj === j ? pct(j) : pct(j - 1)) + '%');
+      bar.style.setProperty('--to', (j >= 5 ? 100 : pct(j)) + '%');
+      const track = document.createElement('div');
+      track.className = 'jb-track';
+      track.innerHTML = '<div class="jb-fill"></div>';
+      STOPS.forEach((name, k) => {
+        const node = link('jb-node' + (j >= 5 || k < j - 1 ? ' done' : k === j - 1 ? ' cur' : ''), (k + 1) + ' · ' + name, firstOf(k + 1));
+        node.style.left = (k / 3 * 100) + '%';
+        track.appendChild(node);
+      });
+      const a = link('jb-end', '在聊', 2);
+      const b = link('jb-end', '在交付', firstOf(5));
+      bar.append(a, track, b);
+      s.prepend(bar);
+    }
+    const foot = document.createElement('footer');
+    foot.className = 'foot';
+    foot.innerHTML = '<span class="brand"><i></i>从「提问」到「交付」· Xun</span><span class="grow"></span>';
+    const nx = s.querySelector('.next');
+    if (nx) foot.appendChild(nx);
+    const c = document.createElement('span');
+    c.className = 'count';
+    c.textContent = (i + 1) + ' / ' + N;
+    foot.appendChild(c);
+    s.appendChild(foot);
+  });
+
+  document.querySelectorAll('.typing').forEach(t => t.style.setProperty('--n', t.textContent.length));
+
+  /* fragments: elements with the same data-f appear together */
+  const stepsOf = s => Array.from(new Set(Array.from(s.querySelectorAll('[data-f]'), e => Number(e.dataset.f)))).sort((a, b) => a - b);
+  function setStep(s, n) {
+    const allowed = new Set(stepsOf(s).slice(0, n));
+    s.querySelectorAll('[data-f]').forEach(e => e.classList.toggle('on', allowed.has(Number(e.dataset.f))));
+    s.dataset.step = n;
+  }
+
+  let cur = -1;
+  function show(i, atEnd) {
+    i = Math.max(0, Math.min(N - 1, i));
+    slides.forEach((s, k) => {
+      s.classList.toggle('active', k === i);
+      s.setAttribute('aria-hidden', String(k !== i));
+    });
+    setStep(slides[i], SHOW_ALL || atEnd ? stepsOf(slides[i]).length : 0);
+    if (i !== cur) resets.forEach(r => r());
+    cur = i;
+    const h = '#' + (i + 1);
+    if (location.hash !== h) history.replaceState(null, '', h);
+  }
+  function next() {
+    const s = slides[cur], n = Number(s.dataset.step), t = stepsOf(s).length;
+    if (n < t) setStep(s, n + 1); else if (cur < N - 1) show(cur + 1);
+  }
+  function prev() {
+    const s = slides[cur], n = Number(s.dataset.step);
+    if (n > 0 && !SHOW_ALL) setStep(s, n - 1); else if (cur > 0) show(cur - 1, true);
+  }
+  function toggleFs() {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+  }
+
+  addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if ((e.key === ' ' || e.key === 'Enter') && e.target.closest && e.target.closest('.ix')) return;
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'Enter':
+        e.preventDefault(); next(); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace':
+        e.preventDefault(); prev(); break;
+      case 'Home': e.preventDefault(); show(0); break;
+      case 'End': e.preventDefault(); show(N - 1, true); break;
+      case 'f': case 'F': toggleFs(); break;
+    }
+  });
+  document.getElementById('bPrev').addEventListener('click', prev);
+  document.getElementById('bNext').addEventListener('click', next);
+  document.getElementById('bFs').addEventListener('click', toggleFs);
+  document.addEventListener('click', e => { if (!e.target.closest('.nav, .jb, .ix')) next(); });
+  addEventListener('hashchange', () => {
+    const k = parseInt(location.hash.slice(1), 10);
+    if (k && k - 1 !== cur) show(k - 1);
+  });
+
+  /* nav buttons appear only while the mouse moves */
+  const nav = document.querySelector('.nav');
+  let navTimer = 0;
+  addEventListener('mousemove', () => {
+    nav.classList.add('show');
+    clearTimeout(navTimer);
+    navTimer = setTimeout(() => nav.classList.remove('show'), 1800);
+  });
+
+  /* ================= V4 · interactive examples ================= */
+  const replay = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+  const pressed = (btn, e) => { if (e.detail) btn.blur(); };
+  const setSeg = (seg, m) => seg.querySelectorAll('button').forEach(b => {
+    b.classList.toggle('on', b.dataset.m === m);
+    b.setAttribute('aria-pressed', String(b.dataset.m === m));
+  });
+
+  /* slide 4 · drag a prompt into the LLM */
+  (() => {
+    const box = document.querySelector('.same.ix');
+    if (!box) return;
+    const zone = box.querySelector('.llm-drop'), zoneTxt = zone.querySelector('small');
+    const ans = box.querySelector('.ans'), ansIc = ans.querySelector('.ans-ic use'), ansP = ans.querySelector('.ans-t p');
+    const conf = ans.querySelector('.conf'), confV = conf.querySelector('em');
+    const wIn = box.querySelector('.wire.in'), wOut = box.querySelector('.wire.out');
+    const chips = Array.from(box.querySelectorAll('.chip'));
+    const HINT = '答案会出现在这里';
+    const R = {
+      vague: { cls: 'no', icon: '#i-question', c: 18, text: '嗯……什么样的吃的？随便来一个吧 —— 汤？' },
+      clear: { cls: 'ok', icon: '#i-check', c: 96, text: '小份芝士披萨，不要洋葱，切成 8 块。' }
+    };
+    let tok = 0;
+    function clearAnswer() {
+      ans.className = 'ans';
+      ansIc.setAttribute('href', '#i-chat');
+      ansP.textContent = HINT;
+      conf.style.setProperty('--c', '0%');
+      confV.textContent = '';
+      wIn.className = 'wire in';
+      wOut.className = 'wire out';
+      zone.classList.remove('think', 'over');
+      zoneTxt.textContent = '= 同一个大语言模型（LLM）';
+    }
+    async function send(chip) {
+      const id = ++tok, r = R[chip.dataset.k];
+      chips.forEach(c => c.classList.toggle('sent', c === chip));
+      clearAnswer();
+      ansP.textContent = '';
+      replay(wIn, 'go');
+      await wait(450); if (id !== tok) return;
+      zone.classList.add('think'); zoneTxt.textContent = '正在想……';
+      await wait(900); if (id !== tok) return;
+      zone.classList.remove('think'); zoneTxt.textContent = '= 同一个大语言模型（LLM）';
+      wOut.classList.add(r.cls); replay(wOut, 'go');
+      await wait(500); if (id !== tok) return;
+      ans.classList.add(r.cls);
+      ansIc.setAttribute('href', r.icon);
+      conf.style.setProperty('--c', r.c + '%');
+      confV.textContent = r.c + '%';
+      if (reduce) { ansP.textContent = r.text; return; }
+      for (let n = 1; n <= r.text.length; n++) {
+        ansP.textContent = r.text.slice(0, n);
+        await wait(22); if (id !== tok) return;
+      }
+    }
+    const hit = e => {
+      const b = zone.getBoundingClientRect(), pad = 24 * (parseFloat(stage.style.getPropertyValue('--s')) || 1);
+      return e.clientX >= b.left - pad && e.clientX <= b.right + pad && e.clientY >= b.top - pad && e.clientY <= b.bottom + pad;
+    };
+    chips.forEach(chip => {
+      let sx = 0, sy = 0, s = 1, moved = false, down = false;
+      chip.addEventListener('pointerdown', e => {
+        if (e.button !== 0) return;
+        down = true; moved = false; sx = e.clientX; sy = e.clientY;
+        s = parseFloat(stage.style.getPropertyValue('--s')) || 1;
+        chip.setPointerCapture(e.pointerId);
+      });
+      chip.addEventListener('pointermove', e => {
+        if (!down) return;
+        const dx = (e.clientX - sx) / s, dy = (e.clientY - sy) / s;
+        if (!moved && Math.hypot(dx, dy) < 5) return;
+        if (!moved) { moved = true; chip.classList.add('drag'); box.classList.add('dragging'); }
+        chip.style.transform = 'translate(' + dx + 'px,' + dy + 'px) rotate(-2deg)';
+        zone.classList.toggle('over', hit(e));
+      });
+      const end = (e, cancel) => {
+        if (!down) return;
+        down = false;
+        const dropped = moved && !cancel && hit(e);
+        chip.classList.remove('drag'); box.classList.remove('dragging'); zone.classList.remove('over');
+        chip.style.transform = '';
+        if (dropped) send(chip);
+      };
+      chip.addEventListener('pointerup', e => end(e, false));
+      chip.addEventListener('pointercancel', e => end(e, true));
+      chip.addEventListener('click', e => { if (!moved) send(chip); pressed(chip, e); });
+    });
+    resets.push(() => { tok++; chips.forEach(c => c.classList.remove('sent')); clearAnswer(); });
+  })();
+
+  /* slide 5 · closed book vs open book */
+  (() => {
+    const book = document.querySelector('.book.ix');
+    if (!book) return;
+    const seg = book.querySelector('.seg'), out = book.querySelector('.book-a');
+    const pipe = document.querySelector('.s5 .pipe');
+    const A = {
+      none: { cls: '', html: '<svg class="ic" style="color:#D97706"><use href="#i-bulb"/></svg><div>Pick a mode — try <b style="display:inline;font-size:15px">闭卷</b> first.</div>' },
+      closed: { cls: 'no', html: '<svg class="ic" style="color:#E11D48"><use href="#i-question"/></svg><div><b>“大概 28 天？”</b><small>凭记忆 ——  a confident guess, no source.</small></div>' },
+      open: { cls: 'ok', html: '<svg class="ic" style="color:#059669"><use href="#i-book"/></svg><div><b>“末次给药后 30 天。”</b><small>在文档里找到 the page first<span class="src"><svg class="ic"><use href="#i-doc"/></svg>SAP §9.2 · p.41</span></small></div>' }
+    };
+    function set(m) {
+      setSeg(seg, m);
+      out.className = 'book-a' + (A[m].cls ? ' ' + A[m].cls : '');
+      out.innerHTML = A[m].html;
+      if (m !== 'none') replay(out, 'pop');
+      pipe.classList.toggle('closed', m === 'closed');
+      pipe.classList.toggle('open', m === 'open');
+    }
+    seg.querySelectorAll('button').forEach(b => b.addEventListener('click', e => { set(b.dataset.m); pressed(b, e); }));
+    resets.push(() => set('none'));
+    set('none');
+  })();
+
+  /* slide 7 · chatbot tells, agent does */
+  (() => {
+    const card = document.querySelector('.room-card.ix');
+    if (!card) return;
+    const seg = card.querySelector('.seg'), room = card.querySelector('.room'), status = card.querySelector('.room-s');
+    const bot = room.querySelector('.rbt'), botIc = bot.querySelector('use');
+    const toys = Array.from(room.querySelectorAll('.toy'));
+    const IDLE = '谁来收拾房间？先试 <b>聊天机器人</b>，再试 <b>智能体<span class="zh-t">Agent</span></b>。';
+    let tok = 0;
+    function reset(m) {
+      tok++;
+      setSeg(seg, m || '');
+      room.classList.remove('talk', 'clean');
+      bot.classList.remove('scan');
+      bot.style.left = bot.style.top = '';
+      botIc.setAttribute('href', m === 'chat' ? '#i-chat' : '#i-robot');
+      toys.forEach(t => { t.style.left = t.style.top = t.style.transform = t.style.opacity = ''; });
+      status.innerHTML = IDLE;
+    }
+    async function agent() {
+      reset('agent');
+      const id = tok;
+      for (let k = 0; k < toys.length; k++) {
+        const t = toys[k];
+        status.textContent = '智能体：正在捡玩具…… ' + (k + 1) + ' / ' + toys.length;
+        bot.style.left = (t.offsetLeft - 12) + 'px'; bot.style.top = '56px';
+        await wait(480); if (id !== tok) return;
+        t.style.left = '261px'; t.style.top = '65px'; t.style.transform = 'scale(.4)'; t.style.opacity = '0';
+        await wait(380); if (id !== tok) return;
+      }
+      status.textContent = '智能体：正在检查地板……';
+      bot.style.left = '136px'; bot.style.top = '42px'; bot.classList.add('scan');
+      await wait(900); if (id !== tok) return;
+      bot.classList.remove('scan');
+      bot.style.left = bot.style.top = '';
+      room.classList.add('clean');
+      status.innerHTML = '智能体会<em>动手做</em> —— 而且会一直检查到房间干净。';
+    }
+    seg.querySelectorAll('button').forEach(b => b.addEventListener('click', e => {
+      pressed(b, e);
+      if (b.dataset.m === 'chat') {
+        reset('chat');
+        room.classList.add('talk');
+        status.innerHTML = '聊天机器人只会<em>告诉你</em>怎么做 —— 玩具还在地上。';
+      } else agent();
+    }));
+    resets.push(() => reset(''));
+    reset('');
+  })();
+
+  /* slide 7 · run the example loop */
+  (() => {
+    const card = document.querySelector('.loopc.ix');
+    if (!card) return;
+    const btn = card.querySelector('.run-btn'), msg = card.querySelector('.lp-msg');
+    const lp = k => card.querySelector('.lp[data-k="' + k + '"]');
+    const MSG = '没做完？改一改，再来';
+    const PLAY = '<svg class="ic"><use href="#i-play"/></svg>';
+    const STEPS = [
+      [['plan'], 'hot', 700],
+      [['act'], 'hot', 800],
+      [['obs', 'fix'], 'bad', 1300, '第 1 轮 · t14 空壳少了一列'],
+      [['fix', 'plan'], 'hot', 900, '改好 → 再来一轮'],
+      [['act'], 'hot', 700],
+      [['obs', 'fix'], 'hot', 1100, '第 2 轮 · 每张空壳都通过'],
+      [['done'], 'hot', 0]
+    ];
+    let tok = 0;
+    function clear() { card.querySelectorAll('.lp').forEach(g => g.classList.remove('hot', 'bad')); }
+    function reset() {
+      tok++; clear();
+      card.classList.remove('run');
+      msg.textContent = MSG;
+      btn.disabled = false; btn.innerHTML = PLAY + '跑一遍循环';
+    }
+    async function run() {
+      reset();
+      const id = tok;
+      card.classList.add('run');
+      btn.disabled = true; btn.innerHTML = PLAY + 'Running…';
+      for (const [keys, cls, ms, text] of STEPS) {
+        clear();
+        keys.forEach(k => lp(k).classList.add(cls));
+        if (text) msg.textContent = text;
+        await wait(ms); if (id !== tok) return;
+      }
+      card.classList.remove('run');
+      btn.disabled = false; btn.innerHTML = PLAY + 'Replay';
+    }
+    btn.addEventListener('click', e => { pressed(btn, e); run(); });
+    resets.push(reset);
+    reset();
+  })();
+
+  /* scale the 1600x900 stage to the window */
+  function fit() { stage.style.setProperty('--s', Math.min(innerWidth / 1600, innerHeight / 900)); }
+  addEventListener('resize', fit);
+  fit();
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+  if (reduce) document.querySelectorAll('svg').forEach(svg => svg.pauseAnimations && svg.pauseAnimations());
+
+  /* neural-network background */
+  const cv = document.getElementById('bg');
+  const ctx = cv.getContext('2d');
+  let W = 0, H = 0, pts = [];
+  function initBg() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.min(110, Math.round(W * H / 22000));
+    pts = Array.from({ length: n }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3,
+      r: Math.random() * 1.8 + 0.8
+    }));
+  }
+  const LINK = 140 * 140;
+  function frame() {
+    ctx.clearRect(0, 0, W, H);
+    if (!reduce) {
+      for (const p of pts) {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+      }
+    }
+    ctx.lineWidth = 1;
+    for (let a = 0; a < pts.length; a++) {
+      for (let b = a + 1; b < pts.length; b++) {
+        const dx = pts[a].x - pts[b].x, dy = pts[a].y - pts[b].y, d = dx * dx + dy * dy;
+        if (d < LINK) {
+          ctx.strokeStyle = 'rgba(99,102,241,' + ((1 - d / LINK) * 0.16).toFixed(3) + ')';
+          ctx.beginPath(); ctx.moveTo(pts[a].x, pts[a].y); ctx.lineTo(pts[b].x, pts[b].y); ctx.stroke();
+        }
+      }
+    }
+    ctx.fillStyle = 'rgba(139,92,246,.35)';
+    for (const p of pts) { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); }
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  initBg();
+  frame();
+  addEventListener('resize', () => { initBg(); if (reduce) frame(); });
+})();
+
+const NOTES = {"0": {"title": "封面：从「问一句」到「交出来」", "lead": "整场分享只有一条主线：AI 的能力是分层长的 —— 会说话 → 听指令 → 会查资料 → 会干活。", "paras": ["这一页的标题 <b>From Prompting to Delivering</b> 意思是：从你「打字问它」，到它「把结果交给你」。中间隔着四层能力，缺一层就停在「聊天」。", "下方那行字 <code>Help me turn this TOC into table shells</code> 是整场演示的贯穿例子：把一份表目录变成表格空壳（shell）。"], "gloss": [["Prompt", "提示词", "你给 AI 的那段话"], ["Delivering", "交付", "AI 真的把成品做出来，而不只是「说怎么干」"]], "more": "会计类比：你给实习生发一条微信说「把账龄表做一下」——那句话就是 Prompt。他能不能真的交表，要看他有没有本事（四层）。"}, "1": {"title": "全景：四层能力，每层补上一层的短板", "lead": "这一页是整场的「地图」：从下往上一层层加能力，每一层都在补上一层的缺口。", "paras": ["<b>01 LLM</b> ── 会聊天，但不知道你们的账。<br><b>02 Prompt</b> ── 会按你的要求说，但装不下你们的全部文档。<br><b>03 RAG</b> ── 会查你们的文档再回答，但还是「只会说」。<br><b>04 Agent</b> ── 会给它工具、让它循环干活，于是能把活「交付」出来。", "记住这个顺序：<b>每多一层，就多解决一个上一层的硬伤</b>。不是选一个，而是叠上去。"], "gloss": [["LLM", "大语言模型", "只会预测下一个字的模型，是一切的地基"], ["Prompt", "提示词", "告诉它「你到底要什么」"], ["RAG", "检索增强生成", "先查你的文档，再回答"], ["Agent", "智能体", "能用工具、能循环、能自己做完一件事"]], "more": "会计类比：实习生 → 给他一张工作指令单 → 让他翻得到制度文件 → 给他工位和电脑。"}, "2": {"title": "LLM：它只会做一件事 —— 猜下一个字", "lead": "你看到的「出口成章」，其实是一个字一个字猜出来的。理解这一点，就能理解它为什么会「一本正经地胡说」。", "paras": ["<b>猜词</b>：给它「The cat sat on the ______」，它给每个候选打分（mat 62%、sofa 18%…），挑一个接上去，再猜下一个。中文也一样。", "<b>训练</b>：<code>Pre-training</code> 是把海量文字读一遍（像把整间图书馆翻完）；<code>Post-training</code> 是教它怎么好好说话（上礼仪学校）。", "<b>四个硬伤</b>：知识有截止日期 · 不知道你们的账 · 只会说不会做 · 会自信地编（<code>hallucination</code>，幻觉）。"], "gloss": [["LLM", "大语言模型", "Large Language Model，读了海量文本、会生成文字的模型"], ["Token", "词元", "模型看文字的最小单位；计费、限长都按它算"], ["Pre-training", "预训练", "把海量文本读一遍、学会语言规律"], ["Post-training", "后训练", "教它怎么对话、别乱说"], ["Hallucination", "幻觉", "不确定时也给出一个很像真的错误答案"]], "more": "会计类比：它像一位读过一万本会计书、但<b>没进过你们财务室</b>的实习生。你问「我们公司周转天数多少」，它敢编一个「47.3 天」给你。"}, "3": {"title": "Prompt：同一颗大脑，说法不同结果就不同", "lead": "模型是固定的，<b>你能改的是输入</b>。「把话说清楚」本身就是一门技术：提示词工程（Prompt Engineering）。", "paras": ["<b>三种问法</b>：<br>· <code>Zero-shot</code>（零样本）── 不给例子直接派活<br>· <code>Few-shot</code>（少样本）── 先给两三个样板，让它照着做<br>· <code>Chain of Thought</code>（思维链，CoT）── 要它把推理步骤一步步写出来", "<b>五段式指令单</b>：ROLE 你是谁 · GOAL 做什么 · BACKGROUND 背景 · CONSTRAINTS 限制 · OUTPUT FORMAT 交什么。", "最容易漏的是 <b>限制（CONSTRAINTS）</b> 和 <b>交什么（OUTPUT FORMAT）</b> —— 漏了它就会按「通用做法」来。"], "gloss": [["Prompt Engineering", "提示词工程", "把话说清楚的技术"], ["Zero-shot", "零样本", "不给例子，直接问"], ["Few-shot", "少样本", "先给两三个例子，再问"], ["Chain of Thought", "思维链", "要求它写出推理步骤，方便你核对"], ["Context", "上下文", "模型当前能看到的全部信息（你的话 + 前面聊的 + 给它的资料）"]], "more": "会计类比：「来点吃的」vs「小份芝士披萨，不要洋葱，切八块」。同一家店，说法不同，拿到的完全不同。"}, "4": {"title": "RAG：把制度文件交给它，让它开卷考试", "lead": "回答之前<b>先去你的文档里查</b>，把查到的原文连同问题一起交给模型，让它只依据原文回答，并说明出处。", "paras": ["<b>三步</b>：<code>Retrieve</code>（检索，找出最相关的几段）→ <code>Augment</code>（增强，把原文 + 问题拼成一段新话）→ <code>Generate</code>（生成，让模型据此回答）。", "<b>四个好处</b>：新鲜（换文档即可，不用重训）· 私密（用你们自己的口径）· 可信（能标出处页码）· 便宜（比重新训练便宜几个数量级）。", "这一页中间那段代码就是三步的文字版：<code>search()</code> → 拼 prompt → <code>llm()</code>。"], "gloss": [["RAG", "检索增强生成", "Retrieval-Augmented Generation：先查再答"], ["Retrieval", "检索", "从文档库里找出相关的片段"], ["Embedding", "向量 / 嵌入", "把文字变成一串数字，用来比「意思像不像」"], ["Chunk", "分块", "把长文档切成一段一段，便于检索"], ["Citation", "引用 / 出处", "答案后面标的来源，让你能核对"]], "more": "会计类比：问「差旅住宿标准多少」，闭卷它答「500 元」；开卷它翻到《费用报销管理制度》3.2 条，答「650 元（第 3 章第 2 条）」。"}, "5": {"title": "五种 RAG：查账的五种方式", "lead": "基础 RAG 有它的盲区（精确代码、专业名词会被「意思相近」带偏），下面五种是针对不同盲区的补法。", "paras": ["<b>Standard</b> 只按意思搜 → 弱点：漏掉精确的科目代码、往来编码。<br><b>Hybrid</b> 意思 + 关键词一起搜 → 既懂「欠款」也认得「1122」。<br><b>Corrective</b> 搜完先给结果<b>打分</b>，不合格再搜 → 弱点：碎片化，拼不成整体结论。<br><b>GraphRAG</b> 把「客户—合同—发票—科目」连成关系网 → 弱点：路径是事先定好的。<br><b>Agentic</b> 让 AI 自己决定下一步去哪查、查够了没 → 适合多步问题。", "真实产品里：Microsoft 365 Copilot 会搜你的邮件、文件、聊天和会议来「落地」答案，微软把这个叫 <b>Work IQ</b>。"], "gloss": [["Hybrid RAG", "混合 RAG", "意思检索 + 关键词检索，合并结果"], ["Corrective RAG", "纠正型 RAG", "先给检索结果打分，不合格就重搜"], ["GraphRAG", "图谱 RAG", "用知识图谱（实体 + 关系）来检索"], ["Agentic RAG", "智能体式 RAG", "让 AI 自己决定下一步查什么、什么时候够"]], "more": "会计类比：Standard 像按「大概意思」翻凭证；Hybrid 是「意思 + 科目代码」双管齐下；GraphRAG 是画出一张「这家客户还欠哪几单」的关系图。"}, "6": {"title": "Agent：给它工位和电脑，让它自己把活干完", "lead": "Agent = LLM + 工具 + 循环。给它「手」（能读写文件、跑程序）、「眼睛」（能看结果）、「循环」（做完看一眼，不行再来）。", "paras": ["<b>八个部件</b>：大脑 LLM · 耳朵 Prompt · 背包 Memory&amp;Knowledge · 手 Tools · 眼睛 Observe · 口袋手册 Skills · USB-C 接口 MCP · 循环 Plan→Act→Observe。", "<b>循环</b>：想（Plan）→ 做（Act）→ 看（Observe）→ 不行就回到「想」。直到全部对得上，才向你汇报。", "<b>你还是经理</b>：任务写清楚、SOP 给对、风险步骤要审批、结果要验收。<b>它干活，你负责。</b>"], "gloss": [["Agent", "智能体", "能用工具、能循环干活的 AI"], ["Tool", "工具", "让 AI 能「真的操作」的外部能力（读 Excel、写文件、跑计算）"], ["Skill", "技能 / SOP", "教它「按我们公司的做法」的说明文件"], ["MCP", "模型上下文协议", "Model Context Protocol：AI 接工具的统一接口（像 USB-C）"], ["Loop", "循环", "做—看—改，反复直到完成"], ["Human in the loop", "人在回路", "关键步骤由人确认（如打款、删数据）"]], "more": "会计类比：Chatbot 会告诉你「建议您按以下三步操作」；Agent 会真的打开台账、算好、生成 Excel、自查，然后把文件交给你。"}, "7": {"title": "收尾：每一层都在补上一层的短板", "lead": "四层走完，回到起点：<b>底下那层永远是 Prompt</b> —— 提示词写得越好，交付物越好。", "paras": ["<b>01 LLM</b> 讲道理 → <b>02 Prompt</b> 按你的口径说 → <b>03 RAG</b> 用你们的资料答 → <b>04 Agent</b> 自己动手做完。", "<b>三条建议</b>：① 说具体、给背景（角色/目标/背景/约束/输出格式）；② 让它有据可查（指向文档 + 要出处）；③ 像管实习生一样管它（任务、SOP、审批、验收）。"], "gloss": [["Grounding", "落地 / 有据可依", "让回答建立在可查的来源上，而不是凭记忆"], ["Human in the loop", "人在回路", "关键决策保留人工确认"]], "more": "会计类比：再好的实习生，也要你给清楚任务、给对 SOP、关键步骤签字、最后自己验收。AI 也一样。"}, "8": {"title": "附：给会计人的 AI 学习框架（4 阶段 · 12 周）", "lead": "这份框架是给「不懂代码、但天天和数字打交道」的人设计的。每一阶段都有一个可交付的练习。", "paras": ["<b>阶段 1 · 会用（第 1–2 周）</b><br>目标：把话说清楚，让 AI 产出你能用的东西。<br>练：用五段式写一个 prompt，让它把一张表改成你想要的格式；改一版，对比差异。<br>学会的标志：你能预测它大概会怎样答。", "<b>阶段 2 · 会查（第 3–6 周）</b><br>目标：让它基于你们的制度和口径回答，并能给出处。<br>练：把一份制度 PDF 交给它，问一个只有那份文件里才有答案的问题；核对它标的页码。<br>学会的标志：答案后面能看到来源；你能判断它有没有瞎编。", "<b>阶段 3 · 会做（第 7–10 周）</b><br>目标：让它多步完成一件事，而不只是回答一个问题。<br>练：让它读一张表 → 按规则算 → 生成结果 → 自己检查 → 再报告。<br>学会的标志：你能把它当成一个初级同事来分配任务。", "<b>阶段 4 · 会管（第 11–12 周起，长期）</b><br>目标：建立你自己的「人机分工」。<br>练：写一份给 AI 的 SOP（什么它做、什么必须问你）；把踩过的坑记下来。<br>学会的标志：你能说出「这件事交给它，我需要检查哪三处」。"], "gloss": [["AI Literacy", "AI 素养", "知道 AI 能力边界、会用、会验证"], ["Co-pilot", "副驾驶", "AI 辅助你，但方向盘在你手里"], ["Verification", "验证", "对 AI 输出做核对——这是你不可外包的一步"]], "more": "三条铁律：① 不验证不采用；② 涉及钱、合规、对外的东西必须人签字；③ 把你的 SOP 写下来，让 AI 照做，而不是每次靠你口述。"}};
+
+/* ===== 中文注释浮层（追加） ===== */
+function openNote(i){
+  const n = NOTES[String(i)];
+  if(!n) return;
+  document.getElementById('noteTitle').textContent = n.title;
+  document.getElementById('noteLead').innerHTML = n.lead;
+  document.getElementById('noteBody').innerHTML = (n.paras||[]).map(p=>'<p>'+p+'</p>').join('');
+  const g = n.gloss||[];
+  const tbl = document.getElementById('noteGlos');
+  tbl.innerHTML = g.length
+    ? '<tr><th>术语（中英）</th><th>通俗解释</th></tr>' + g.map(r=>'<tr><td><b>'+r[0]+'</b><br><span class="t2">'+r[1]+'</span></td><td>'+r[2]+'</td></tr>').join('')
+    : '';
+  tbl.style.display = g.length ? '' : 'none';
+  document.getElementById('noteMore').innerHTML = n.more || '';
+  document.getElementById('noteMore').style.display = n.more ? '' : 'none';
+  document.getElementById('noteOv').classList.add('on');
+}
+function closeNote(){ document.getElementById('noteOv').classList.remove('on'); }
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeNote(); });
+
+</script>
+
+
+
+
+
+
+<div class="note-ov ix" id="noteOv" onclick="if(event.target===this)closeNote()">
+  <div class="note-card" role="dialog" aria-modal="true">
+    <button class="nclose ix" onclick="closeNote()" aria-label="关闭">×</button>
+    <h3 id="noteTitle"></h3>
+    <div class="nlead" id="noteLead"></div>
+    <div id="noteBody"></div>
+    <table class="nglos" id="noteGlos"></table>
+    <div class="nmore" id="noteMore"></div>
+    <span class="nhint">按 Esc 关闭 · 内容是对本页的中文解释与术语表，不改动原页内容</span>
+  </div>
+</div>
+
+</body></html>
